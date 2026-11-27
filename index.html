@@ -1,0 +1,3909 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090E" />
+  <title>Curso Técnico em Sistemas — Aula Inaugural 9º Ano</title>
+
+  <!-- Google Fonts: Sora (Títulos) & Inter (Textos e UI) & JetBrains Mono (Código) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       TOKENS DE DESIGN & VARIÁVEIS GLOBAIS
+       ========================================================================== */
+    :root {
+      --bg-primary: #07090E;
+      --bg-secondary: #0B0F17;
+      --bg-elevated: rgba(15, 22, 34, 0.72);
+      --bg-glass: rgba(255, 255, 255, 0.025);
+      --bg-glass-hover: rgba(255, 255, 255, 0.05);
+      --accent: #38BDF8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.35);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --success: #34D399;
+      --warning: #FBBF24;
+      --danger: #F87171;
+
+      --font-display: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --side-margin: clamp(20px, 7.5vw, 128px);
+      --topbar-height: 64px;
+      --bottombar-height: 68px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-slide: 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ==========================================================================
+       RESET, ACESSIBILIDADE E BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.55;
+      user-select: none;
+    }
+
+    /* Permitir seleção em áreas de texto editáveis, inputs e código */
+    input, textarea, [contenteditable="true"], pre, code, .selectable {
+      user-select: text;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Atmosfera de fundo arquitetônica sutil */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.065) 0%, transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(37, 99, 235, 0.055) 0%, transparent 48%),
+        linear-gradient(180deg, #07090E 0%, #090D16 100%);
+    }
+
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 82%);
+    }
+
+    /* ==========================================================================
+       BARRA SUPERIOR E INFERIOR (CHROME MINIMALISTA)
+       ========================================================================== */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--topbar-height) + env(safe-area-inset-top, 0px));
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-left: var(--side-margin);
+      padding-right: var(--side-margin);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 40;
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(7, 9, 14, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .brand-tag {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-glass);
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-glass);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-glass-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn:active {
+      transform: translateY(0);
+    }
+
+    .icon-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* Barra inferior + Progresso */
+    .bottombar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--bottombar-height) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-left: var(--side-margin);
+      padding-right: var(--side-margin);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 40;
+      border-top: 1px solid var(--border-hairline);
+      background: rgba(7, 9, 14, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .progress-track {
+      position: fixed;
+      bottom: calc(var(--bottombar-height) + env(safe-area-inset-bottom, 0px));
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.06);
+      z-index: 45;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 4.16%;
+      background: var(--accent);
+      transition: width 0.5s var(--ease-out-expo);
+    }
+
+    .slide-caption-bar {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 45vw;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-glass);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--bg-glass-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.primary {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+    }
+
+    .nav-btn.primary:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+
+    .nav-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* ==========================================================================
+       MENU LATERAL RETRÁTIL (DRAWER)
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(380px, 88vw);
+      background: #0B0F17;
+      border-left: 1px solid var(--border-strong);
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.38s var(--ease-out-expo);
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .side-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .drawer-item {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .drawer-item:hover {
+      background: var(--bg-glass-hover);
+      color: var(--text-primary);
+    }
+
+    .drawer-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .drawer-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      min-width: 24px;
+    }
+
+    .drawer-footer {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       PALCO 3D DOS SLIDES & ANIMAÇÕES SEQUENCIAIS
+       ========================================================================== */
+    .stage {
+      position: fixed;
+      top: calc(var(--topbar-height) + env(safe-area-inset-top, 0px));
+      bottom: calc(var(--bottombar-height) + env(safe-area-inset-bottom, 0px));
+      left: 0;
+      right: 0;
+      perspective: 1800px;
+      transform-style: preserve-3d;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: clamp(20px, 3.6vh, 44px) var(--side-margin);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(48px, 0, -90px) rotateY(-4deg);
+      filter: blur(8px);
+      transition:
+        opacity var(--transition-slide),
+        transform var(--transition-slide),
+        filter var(--transition-slide),
+        visibility 0s linear 0.72s;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .slide.prev-exit {
+      transform: translate3d(-48px, 0, -90px) rotateY(4deg);
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) rotateY(0deg);
+      filter: blur(0);
+      transition:
+        opacity var(--transition-slide),
+        transform var(--transition-slide),
+        filter var(--transition-slide),
+        visibility 0s linear 0s;
+    }
+
+    /* Entrada sequencial (staggered reveal) */
+    .slide .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      filter: blur(4px);
+      transition:
+        opacity 0.65s var(--ease-out-expo),
+        transform 0.65s var(--ease-out-expo),
+        filter 0.65s var(--ease-out-expo);
+    }
+
+    .slide.active .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .slide.active .d-1 { transition-delay: 0.08s; }
+    .slide.active .d-2 { transition-delay: 0.16s; }
+    .slide.active .d-3 { transition-delay: 0.24s; }
+    .slide.active .d-4 { transition-delay: 0.32s; }
+    .slide.active .d-5 { transition-delay: 0.40s; }
+    .slide.active .d-6 { transition-delay: 0.48s; }
+
+    /* ==========================================================================
+       TIPOGRAFIA & COMPONENTES REUTILIZÁVEIS
+       ========================================================================== */
+    .slide-inner {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1.hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.4vw, 4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    h2.slide-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3.1vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .slide-subtitle {
+      font-size: clamp(0.95rem, 1.25vw, 1.12rem);
+      color: var(--text-secondary);
+      max-width: 68ch;
+      font-weight: 400;
+    }
+
+    .surface {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: clamp(18px, 2vw, 26px);
+      transition: transform 0.28s var(--ease-out-expo), border-color 0.28s ease, background 0.28s ease;
+    }
+
+    .surface-hover:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      background: var(--bg-glass-hover);
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       COMPONENTE DE UPLOAD E PERSISTÊNCIA DE FOTOS
+       ========================================================================== */
+    .photo-slot {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 180px;
+      border-radius: var(--radius-md);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      background: linear-gradient(145deg, rgba(255,255,255,0.02), rgba(56,189,248,0.03));
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.25s ease, transform 0.3s var(--ease-out-expo);
+    }
+
+    .photo-slot:hover {
+      border-color: var(--accent);
+    }
+
+    .photo-slot.has-image {
+      border-style: solid;
+      border-color: var(--border-hairline);
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s var(--ease-out-expo);
+    }
+
+    .photo-slot:hover img {
+      transform: scale(1.03);
+    }
+
+    .photo-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      gap: 10px;
+      color: var(--text-secondary);
+    }
+
+    .photo-placeholder svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 1.5;
+      opacity: 0.85;
+    }
+
+    .photo-placeholder span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .photo-placeholder small {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .photo-controls {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      gap: 6px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 5;
+    }
+
+    .photo-slot.has-image:hover .photo-controls,
+    .photo-slot.has-image:focus-within .photo-controls {
+      opacity: 1;
+    }
+
+    .photo-mini-btn {
+      min-width: 34px;
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(7, 9, 14, 0.82);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .photo-mini-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       SLIDE 01: INTRODUÇÃO (COMPOSIÇÃO VERTICAL ASSIMÉTRICA)
+       ========================================================================== */
+    .s01-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: clamp(28px, 5vw, 72px);
+      align-items: center;
+    }
+
+    .s01-meta {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .s01-meta-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .s01-meta-item span {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .s01-portrait-wrap {
+      aspect-ratio: 3 / 4;
+      max-height: 64vh;
+      width: 100%;
+      margin-left: auto;
+      position: relative;
+    }
+
+    .s01-caption {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       SLIDE 02: O QUE É SISTEMAS? (FLUXO 5 ETAPAS)
+       ========================================================================== */
+    .flow-5 {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      position: relative;
+    }
+
+    .flow-step {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 210px;
+      position: relative;
+    }
+
+    .flow-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .flow-step h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .flow-step p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       SLIDE 03: SISTEMAS NO COTIDIANO (BENTO GRID DE IMAGENS)
+       ========================================================================== */
+    .bento-4 {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .bento-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bento-photo {
+      height: 220px;
+    }
+
+    .bento-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+
+    .bento-card p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       SLIDE 04: COMO UM SISTEMA NASCE? (PIZZARIA)
+       ========================================================================== */
+    .story-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .story-card {
+      border-top: 2px solid var(--border-strong);
+      padding-top: 18px;
+    }
+
+    .story-card.highlight {
+      border-top-color: var(--accent);
+    }
+
+    .story-phase {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .story-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .story-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       SLIDE 05: O QUE VOCÊ APRENDE (6 ÁREAS)
+       ========================================================================== */
+    .areas-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .area-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .area-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+    }
+
+    .area-item p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       SLIDE 06: LINGUAGENS E LÓGICA
+       ========================================================================== */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+    }
+
+    .code-showcase {
+      background: #05070B;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .code-header {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .code-body {
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      color: #E2E8F0;
+    }
+
+    .kw { color: #38BDF8; }
+    .str { color: #34D399; }
+    .num { color: #FBBF24; }
+    .com { color: #64748B; font-style: italic; }
+    .fn { color: #93C5FD; }
+
+    /* ==========================================================================
+       SLIDE 07: APRENDER FAZENDO (3 PILARES PROGRESSIVOS)
+       ========================================================================== */
+    .pillars-3 {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: end;
+    }
+
+    .pillar-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pillar-1 { min-height: 210px; }
+    .pillar-2 { min-height: 255px; border-color: rgba(56, 189, 248, 0.22); }
+    .pillar-3 { min-height: 300px; border-color: var(--accent-border); background: rgba(56, 189, 248, 0.04); }
+
+    /* ==========================================================================
+       SLIDE 08: CARREIRAS (MAPA DE POSSIBILIDADES)
+       ========================================================================== */
+    .careers-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .career-role {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .career-focus {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    /* ==========================================================================
+       SLIDE 09 & 23: ABERTURA NARRATIVA / CINEMATOGRÁFICA
+       ========================================================================== */
+    .cinematic-center {
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .cinematic-quote {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    /* ==========================================================================
+       SLIDE 10: PERFIS INTERATIVOS (6 NOMES)
+       ========================================================================== */
+    .profile-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin: 18px 0 20px;
+      scrollbar-width: thin;
+    }
+
+    .profile-tab {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-glass);
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .profile-tab:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .profile-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+    }
+
+    .profile-panel {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .profile-photo-box {
+      aspect-ratio: 3 / 4;
+      width: 100%;
+    }
+
+    .profile-details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .detail-box {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .detail-box h4 {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .detail-box p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .lesson-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-left: 2px solid var(--accent);
+      background: rgba(56, 189, 248, 0.05);
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       SLIDE 11: ANTES DA EMPRESA EXISTIR (TIMELINE 8 MARCOS)
+       ========================================================================== */
+    .timeline-8 {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .t-node {
+      padding: 16px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background: var(--bg-glass);
+    }
+
+    .t-node span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .t-node strong {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .t-node p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       SLIDE 12: DIFERENTES CAMINHOS
+       ========================================================================== */
+    .paths-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    /* ==========================================================================
+       SLIDES 13 A 16: EXPERIMENTE PROGRAMAR (INTERATIVOS)
+       ========================================================================== */
+    .lab-layout {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .lab-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #05070B;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 16px; /* Evita zoom automático no iOS */
+      transition: border-color 0.2s ease;
+    }
+
+    .lab-input:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .lab-btn {
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lab-btn:hover {
+      background: rgba(56, 189, 248, 0.24);
+    }
+
+    .lab-btn.secondary {
+      border-color: var(--border-strong);
+      background: var(--bg-glass);
+      font-weight: 500;
+    }
+
+    .lab-result-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.02);
+      font-size: 0.9rem;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+
+    .code-line-active {
+      background: rgba(56, 189, 248, 0.16);
+      display: block;
+      margin: 0 -20px;
+      padding: 0 20px;
+      border-left: 2px solid var(--accent);
+    }
+
+    /* Editor de Código com Syntax Highlighting Sincronizado (Slide 16) */
+    .editor-shell {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: #05070B;
+      overflow: hidden;
+    }
+
+    .editor-toolbar {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .editor-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-glass);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+      background: var(--accent-soft);
+    }
+
+    .editor-main {
+      position: relative;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      height: 220px;
+    }
+
+    .line-numbers {
+      padding: 14px 8px;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.015);
+      border-right: 1px solid var(--border-hairline);
+      overflow: hidden;
+      white-space: pre;
+      min-width: 38px;
+      user-select: none;
+    }
+
+    .code-overlay-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .code-highlight-layer,
+    .code-textarea {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 14px;
+      margin: 0;
+      border: 0;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      line-height: 1.6;
+      letter-spacing: 0;
+      tab-size: 4;
+      white-space: pre;
+      overflow: auto;
+    }
+
+    .code-highlight-layer {
+      pointer-events: none;
+      color: #E2E8F0;
+      z-index: 1;
+    }
+
+    .code-textarea {
+      background: transparent;
+      color: transparent;
+      caret-color: var(--accent);
+      resize: none;
+      outline: none;
+      z-index: 2;
+    }
+
+    .terminal-out {
+      padding: 14px 16px;
+      background: #040609;
+      border-top: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      min-height: 92px;
+      max-height: 130px;
+      overflow-y: auto;
+      color: var(--success);
+      white-space: pre-wrap;
+    }
+
+    .sim-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--warning);
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* ==========================================================================
+       SLIDES 18 A 25: PÁGINAS DE PROJETOS DE ALUNOS (EDITÁVEIS)
+       ========================================================================== */
+    .student-project-layout {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .project-hero-photo {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+    }
+
+    .student-header-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .student-avatar-slot {
+      width: 64px;
+      height: 64px;
+      min-height: 64px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .student-avatar-slot .photo-placeholder {
+      padding: 4px;
+    }
+
+    .student-avatar-slot .photo-placeholder svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .student-avatar-slot .photo-placeholder span,
+    .student-avatar-slot .photo-placeholder small {
+      display: none;
+    }
+
+    .editable-field {
+      border-radius: 6px;
+      padding: 4px 8px;
+      margin: -4px -8px;
+      border: 1px solid transparent;
+      transition: border-color 0.2s ease, background 0.2s ease;
+      cursor: text;
+    }
+
+    .editable-field:hover {
+      border-color: rgba(56, 189, 248, 0.3);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .editable-field:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .project-fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .proj-field-card {
+      padding: 12px 14px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background: var(--bg-glass);
+    }
+
+    .proj-field-card h4 {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    /* ==========================================================================
+       SLIDE 26: TECNOLOGIAS EMERGENTES
+       ========================================================================== */
+    .tech-grid {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    /* ==========================================================================
+       SLIDE 28: ENCERRAMENTO & CONTATO
+       ========================================================================== */
+    .closing-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+    }
+
+    .closing-card {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .closing-photo {
+      aspect-ratio: 3 / 4;
+      min-height: 150px;
+    }
+
+    .contact-list {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: 1fr 96px;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .qr-slot {
+      width: 96px;
+      height: 96px;
+      min-height: 96px;
+      padding: 6px;
+      background: #0B0F17;
+    }
+
+    /* Toast discreto de feedback */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--bottombar-height) + 16px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0F172A;
+      border: 1px solid var(--accent-border);
+      color: var(--text-primary);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 80;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       RESPONSIVIDADE (TABLET & CELULAR)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .s01-grid,
+      .split-2,
+      .lab-layout,
+      .student-project-layout,
+      .closing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .s01-portrait-wrap {
+        max-height: 360px;
+        max-width: 280px;
+        margin: 0;
+      }
+
+      .flow-5 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .bento-4,
+      .story-grid,
+      .timeline-8 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .areas-grid,
+      .pillars-3,
+      .careers-grid,
+      .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      :root {
+        --side-margin: 22px;
+        --topbar-height: 58px;
+        --bottombar-height: 64px;
+      }
+
+      .slide {
+        justify-content: flex-start;
+        padding-top: 22px;
+        padding-bottom: 28px;
+      }
+
+      .slide-caption-bar,
+      .btn-label-hide-mobile {
+        display: none;
+      }
+
+      .flow-5,
+      .bento-4,
+      .story-grid,
+      .areas-grid,
+      .pillars-3,
+      .careers-grid,
+      .timeline-8,
+      .paths-grid,
+      .project-fields-grid,
+      .tech-grid,
+      .profile-panel,
+      .profile-details-grid,
+      .closing-card {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-photo-box {
+        max-width: 220px;
+      }
+
+      .pillar-1, .pillar-2, .pillar-3 {
+        min-height: auto;
+      }
+
+      .contact-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       RESPEITO A PREFERS-REDUCED-MOTION
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .slide {
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       V2 · FOTOS (TAMANHOS CORRIGIDOS), LINKS DE PROJETOS E ANIMAÇÕES
+       ========================================================================== */
+    .project-hero-photo{border-radius:var(--radius-md);overflow:hidden}
+    .project-hero-photo .photo-slot{min-height:0}
+    .s01-portrait-wrap img,.closing-photo img,.profile-photo-box img{object-position:center 18%}
+    .student-header-row{gap:18px;align-items:center}
+    .student-avatar-slot{width:112px;height:144px;min-height:0;border-radius:18px;flex-shrink:0;
+      box-shadow:0 0 0 2px var(--accent-border),0 12px 28px rgba(0,0,0,.45);animation:ringPulse 3.4s ease-out infinite}
+    .student-avatar-slot .photo-slot{min-height:0;border-radius:18px;border-style:solid;border-color:var(--accent-border);
+      background:linear-gradient(160deg,rgba(56,189,248,.16),rgba(255,255,255,.03))}
+    .student-avatar-slot .photo-placeholder{padding:8px;gap:6px}
+    .student-avatar-slot .photo-placeholder svg{width:30px;height:30px}
+    .student-avatar-slot .photo-placeholder span{display:block;font-size:.66rem;line-height:1.25}
+    .student-avatar-slot .photo-placeholder small{display:none}
+    .student-avatar-slot img{object-position:center 20%}
+    .student-avatar-slot .photo-controls{top:auto;bottom:6px;left:6px;right:6px;justify-content:center}
+    .student-avatar-slot .photo-mini-btn{min-width:0;min-height:26px;padding:0 8px;font-size:.62rem}
+
+    .proj-link-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+    .proj-link{position:relative;display:inline-flex;align-items:center;gap:10px;padding:13px 22px;min-height:46px;border-radius:12px;
+      background:linear-gradient(120deg,var(--accent),#2dd4bf);color:#04121c;font-weight:600;font-size:.92rem;text-decoration:none;
+      overflow:hidden;cursor:pointer;transition:transform .25s var(--ease-out-expo),box-shadow .25s ease}
+    .proj-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
+    .proj-link:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 12px 30px rgba(56,189,248,.35)}
+    .proj-link:hover svg{transform:translate(3px,-3px)}
+    .proj-link::after{content:"";position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 3.6s ease-in-out infinite}
+    .proj-link.empty{background:transparent;color:var(--accent);border:1px dashed var(--accent-border)}
+    .proj-link.empty::after{display:none}
+    .proj-link-edit{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--border-strong);background:var(--bg-glass);
+      color:var(--text-secondary);font:inherit;font-size:.8rem;cursor:pointer;transition:border-color .2s,color .2s}
+    .proj-link-edit:hover{border-color:var(--accent);color:var(--text-primary)}
+
+    @keyframes ringPulse{0%{box-shadow:0 0 0 2px var(--accent-border),0 12px 28px rgba(0,0,0,.45),0 0 0 0 rgba(56,189,248,.35)}
+      70%,100%{box-shadow:0 0 0 2px var(--accent-border),0 12px 28px rgba(0,0,0,.45),0 0 0 16px rgba(56,189,248,0)}}
+    @keyframes sweep{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+    @keyframes shine{to{background-position:-200% 0}}
+    @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    @keyframes photoIn{from{clip-path:inset(10% round 18px);opacity:0;transform:scale(1.06)}to{clip-path:inset(0 round 18px);opacity:1;transform:none}}
+    @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-2%,2%,0) scale(1.07)}}
+    @keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.035)}}
+    @keyframes nodePulse{0%,100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}50%{box-shadow:0 0 0 8px rgba(56,189,248,.14)}}
+    @keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+
+    .accent-text{background:linear-gradient(100deg,var(--accent) 20%,#a5f3fc 50%,var(--accent) 80%);background-size:200% 100%;
+      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shine 6s linear infinite}
+    .ambient-canvas{animation:drift 24s ease-in-out infinite alternate}
+    .slide.active .photo-slot.has-image{animation:photoIn .9s var(--ease-out-expo) .25s both}
+    .slide.active .s01-portrait-wrap{animation:floaty 7s ease-in-out infinite}
+    .cinematic-center h1,.cinematic-center h2{animation:slowzoom 16s ease-in-out infinite alternate}
+    .slide.active .t-node span{animation:nodePulse 3s ease-in-out infinite}
+    .slide.active .t-node:nth-child(2) span{animation-delay:.3s}.slide.active .t-node:nth-child(3) span{animation-delay:.6s}
+    .slide.active .t-node:nth-child(4) span{animation-delay:.9s}.slide.active .t-node:nth-child(5) span{animation-delay:1.2s}
+    .slide.active .t-node:nth-child(6) span{animation-delay:1.5s}.slide.active .t-node:nth-child(7) span{animation-delay:1.8s}
+    .slide.active .t-node:nth-child(8) span{animation-delay:2.1s}
+    .slide.active .proj-field-card{animation:cardIn .7s var(--ease-out-expo) both}
+    .slide.active .proj-field-card:nth-child(1){animation-delay:.35s}.slide.active .proj-field-card:nth-child(2){animation-delay:.45s}
+    .slide.active .proj-field-card:nth-child(3){animation-delay:.55s}.slide.active .proj-field-card:nth-child(4){animation-delay:.65s}
+    .slide.active .proj-link-row{animation:cardIn .7s var(--ease-out-expo) .85s both}
+
+
+    /* ==========================================================================
+       FOTO DO ALUNO (slides 18-25) — AJUSTE AQUI O TAMANHO DA FOTO
+       --foto-aluno-altura: altura máxima da foto (aumente/diminua à vontade)
+       --foto-aluno-pos: enquadramento (center 20% = foca mais o rosto)
+       ========================================================================== */
+    .student-photo-col{display:flex;justify-content:center;align-items:flex-start}
+    .student-photo-box{
+      --foto-aluno-altura: min(56vh, 420px);
+      --foto-aluno-pos: center 20%;
+      height:var(--foto-aluno-altura);aspect-ratio:4 / 5;max-width:100%;
+      border-radius:var(--radius-md);overflow:hidden;
+      box-shadow:0 0 0 2px var(--accent-border),0 16px 36px rgba(0,0,0,.45)}
+    .student-photo-box .photo-slot{min-height:0;height:100%;border-radius:var(--radius-md);border-style:solid;border-color:var(--accent-border);
+      background:linear-gradient(160deg,rgba(56,189,248,.16),rgba(255,255,255,.03))}
+    .student-photo-box .photo-slot img{object-position:var(--foto-aluno-pos)}
+    .student-photo-box .photo-controls{top:auto;bottom:8px;left:8px;right:8px;justify-content:center}
+    @media (max-width:1024px){.student-photo-box{--foto-aluno-altura:min(44vh,340px)}}
+    @media (max-width:680px){.student-photo-box{--foto-aluno-altura:min(38vh,280px)}}
+
+    @media (max-width: 680px){
+      .student-avatar-slot{width:92px;height:120px}
+      .proj-link{width:100%;justify-content:center}
+      .proj-link-edit{flex:1}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fundo atmosférico sutil -->
+  <div class="ambient-canvas" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <!-- Input de arquivo oculto compartilhado para upload e compressão de fotos -->
+  <input type="file" id="globalImageInput" accept="image/*" hidden aria-hidden="true" />
+
+  <!-- ==========================================================================
+       BARRA SUPERIOR
+       ========================================================================== -->
+  <header class="topbar" role="banner">
+    <div class="brand-tag">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Curso Técnico em Sistemas</span>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="slide-counter" id="slideCounter" aria-live="polite">SLIDE 01 / 24</div>
+      <button type="button" class="icon-btn" id="btnFullscreen" aria-label="Alternar tela cheia (Tecla F)" title="Tela cheia (F)">
+        <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        <span class="btn-label-hide-mobile">Tela cheia</span>
+      </button>
+      <button type="button" class="icon-btn" id="btnOpenDrawer" aria-label="Abrir índice de slides" aria-expanded="false" aria-controls="sideDrawer">
+        <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <span class="btn-label-hide-mobile">Índice</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       MENU LATERAL RETRÁTIL (DRAWER)
+       ========================================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="side-drawer" id="sideDrawer" role="dialog" aria-modal="true" aria-label="Navegação de slides">
+    <div class="drawer-header">
+      <span class="drawer-title">Roteiro da Aula</span>
+      <button type="button" class="icon-btn" id="btnCloseDrawer" aria-label="Fechar índice">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav class="drawer-list" id="drawerList" aria-label="Lista de slides"></nav>
+    <div class="drawer-footer">
+      <span>Atalhos: Setas, F, Esc</span>
+      <button type="button" class="preset-btn" id="btnResetStorage" title="Limpar fotos e edições salvas">Restaurar padrão</button>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       PALCO PRINCIPAL DOS 28 SLIDES
+       ========================================================================== -->
+  <main class="stage" id="stage" role="main">
+
+    <!-- SLIDE 01: INTRODUÇÃO -->
+    <section class="slide active" data-title="Introdução — Curso Técnico em Sistemas" aria-label="Slide 1: Introdução">
+      <div class="slide-inner s01-grid">
+        <div>
+          <div class="eyebrow reveal d-1">Apresentação Institucional · 9º Ano</div>
+          <h1 class="hero-title reveal d-2">Curso Técnico em <span class="accent-text">Sistemas</span></h1>
+          <p class="slide-subtitle reveal d-3" style="margin-top: 18px;">
+            Como funciona a tecnologia por trás dos aplicativos, sites e plataformas que você usa todos os dias — e como você pode aprender a construir suas próprias soluções.
+          </p>
+          <div class="s01-meta reveal d-4">
+            <div class="s01-meta-item">
+              <strong>Sávio Mendes</strong>
+              <span>Professor de Sistemas e Tecnologia</span>
+            </div>
+            <div class="s01-meta-item">
+              <strong>Formação Prática</strong>
+              <span>Lógica, Programação, Web, Dados e Projetos Reais</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal d-3" data-parallax>
+          <div class="s01-portrait-wrap">
+            <div class="photo-slot" data-photo-key="prof_savio_01" role="button" tabindex="0" aria-label="Foto do Professor Sávio Mendes. Clique para adicionar ou alterar imagem."></div>
+          </div>
+          <div class="s01-caption">
+            <span>Prof. Sávio Mendes</span>
+            <span style="color: var(--text-muted);">Sistemas e Tecnologia</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 02: O QUE É SISTEMAS? -->
+    <section class="slide" data-title="O que é Sistemas?" aria-label="Slide 2: O que é Sistemas?">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Fundamentos</div>
+        <h2 class="slide-title reveal d-2">O que significa desenvolver <span class="accent-text">Sistemas</span>?</h2>
+        <p class="slide-subtitle reveal d-3">
+          Um sistema não é apenas código na tela. É a ponte estruturada entre uma necessidade humana real e uma ferramenta digital confiável.
+        </p>
+
+        <div class="flow-5">
+          <article class="surface surface-hover flow-step reveal d-1">
+            <div>
+              <div class="flow-num">01 / ORIGEM</div>
+              <h3>Problema</h3>
+            </div>
+            <p>Uma tarefa demorada, repetitiva ou desorganizada no dia a dia de pessoas ou empresas.</p>
+          </article>
+
+          <article class="surface surface-hover flow-step reveal d-2">
+            <div>
+              <div class="flow-num">02 / PROJETO</div>
+              <h3>Ideia</h3>
+            </div>
+            <p>O desenho lógico de como resolver o problema passo a passo, com telas e regras claras.</p>
+          </article>
+
+          <article class="surface surface-hover flow-step reveal d-3">
+            <div>
+              <div class="flow-num">03 / CONSTRUÇÃO</div>
+              <h3>Código</h3>
+            </div>
+            <p>Instruções escritas em linguagens de programação que o computador interpreta e executa.</p>
+          </article>
+
+          <article class="surface surface-hover flow-step reveal d-4">
+            <div>
+              <div class="flow-num">04 / INTEGRAÇÃO</div>
+              <h3>Sistema</h3>
+            </div>
+            <p>Interface, regras de negócio e banco de dados trabalhando juntos com segurança.</p>
+          </article>
+
+          <article class="surface surface-hover flow-step reveal d-5" style="border-color: var(--accent-border);">
+            <div>
+              <div class="flow-num">05 / IMPACTO</div>
+              <h3>Solução</h3>
+            </div>
+            <p>Software funcionando na mão do usuário, economizando tempo e evitando erros.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 03: SISTEMAS NO COTIDIANO -->
+    <section class="slide" data-title="Sistemas no cotidiano" aria-label="Slide 3: Sistemas no cotidiano">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Presença Invisível</div>
+        <h2 class="slide-title reveal d-2">Sistemas movem o mundo ao seu redor</h2>
+        <p class="slide-subtitle reveal d-3">
+          Antes mesmo de chegar à escola, você já interagiu com dezenas de softwares sincronizados em tempo real.
+        </p>
+
+        <div class="bento-4">
+          <div class="surface surface-hover bento-card reveal d-1">
+            <div class="bento-photo">
+              <div class="photo-slot" data-photo-key="cotidiano_transporte" role="button" tabindex="0" aria-label="Foto sobre Transporte e Mobilidade. Clique para adicionar."></div>
+            </div>
+            <h3>Transporte e Mapas</h3>
+            <p>GPS, cálculo de rotas, previsão de chegada do ônibus e aplicativos de mobilidade.</p>
+          </div>
+
+          <div class="surface surface-hover bento-card reveal d-2">
+            <div class="bento-photo">
+              <div class="photo-slot" data-photo-key="cotidiano_saude" role="button" tabindex="0" aria-label="Foto sobre Saúde e Hospitais. Clique para adicionar."></div>
+            </div>
+            <h3>Saúde e Hospitais</h3>
+            <p>Prontuários eletrônicos, agendamento de exames e monitoramento de sinais vitais.</p>
+          </div>
+
+          <div class="surface surface-hover bento-card reveal d-3">
+            <div class="bento-photo">
+              <div class="photo-slot" data-photo-key="cotidiano_pagamentos" role="button" tabindex="0" aria-label="Foto sobre Pagamentos e Bancos. Clique para adicionar."></div>
+            </div>
+            <h3>Pagamentos e Pix</h3>
+            <p>Transferências instantâneas, segurança criptográfica e controle financeiro no celular.</p>
+          </div>
+
+          <div class="surface surface-hover bento-card reveal d-4">
+            <div class="bento-photo">
+              <div class="photo-slot" data-photo-key="cotidiano_streaming" role="button" tabindex="0" aria-label="Foto sobre Entretenimento e Streaming. Clique para adicionar."></div>
+            </div>
+            <h3>Streaming e Jogos</h3>
+            <p>Servidores globais entregando vídeos, músicas e partidas online sem travamentos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 04: COMO UM SISTEMA NASCE? (PIZZARIA) -->
+    <section class="slide" data-title="Como um sistema nasce? (Pizzaria)" aria-label="Slide 4: Como um sistema nasce">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Estudo de Caso Prático</div>
+        <h2 class="slide-title reveal d-2">Como um sistema nasce: a história da pizzaria</h2>
+        <p class="slide-subtitle reveal d-3">
+          Veja como um problema comum de um negócio local se transforma em um projeto real de tecnologia.
+        </p>
+
+        <div class="story-grid">
+          <div class="surface story-card reveal d-1">
+            <div class="story-phase">Etapa 01 · O Caos</div>
+            <h3>Caderno e Telefone</h3>
+            <p>Sexta-feira à noite: telefone ocupado, anotações ilegíveis no papel, sabores trocados e atrasos nas entregas.</p>
+          </div>
+
+          <div class="surface story-card reveal d-2">
+            <div class="story-phase">Etapa 02 · Análise</div>
+            <h3>Entendendo o Fluxo</h3>
+            <p>O estudante de Sistemas observa o processo: cardápio, pedido, cozinha, embalagem e saída do entregador.</p>
+          </div>
+
+          <div class="surface story-card reveal d-3">
+            <div class="story-phase">Etapa 03 · Construção</div>
+            <h3>Site + Painel da Cozinha</h3>
+            <p>Criação de um cardápio digital onde o cliente monta o pedido e a tela da cozinha recebe em tempo real.</p>
+          </div>
+
+          <div class="surface story-card highlight reveal d-4">
+            <div class="story-phase">Etapa 04 · Resultado</div>
+            <h3>Operação Organizada</h3>
+            <p>Zero pedidos perdidos, cálculo automático do valor, histórico de clientes e entregas mais rápidas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 05: O QUE VOCÊ APRENDE -->
+    <section class="slide" data-title="O que você aprende no curso" aria-label="Slide 5: O que você aprende">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Matriz de Conhecimento</div>
+        <h2 class="slide-title reveal d-2">O que você aprende no Técnico em Sistemas</h2>
+        <p class="slide-subtitle reveal d-3">
+          Uma formação completa que começa do absoluto zero e constrói bases sólidas para o mercado e para a faculdade.
+        </p>
+
+        <div class="areas-grid">
+          <div class="surface surface-hover area-item reveal d-1">
+            <h3><span class="area-tag">01</span> Lógica e Programação</h3>
+            <p>Como pensar de forma estruturada, criar algoritmos e escrever código limpo em linguagens modernas.</p>
+          </div>
+
+          <div class="surface surface-hover area-item reveal d-2">
+            <h3><span class="area-tag">02</span> Web e Aplicativos</h3>
+            <p>Criação de interfaces responsivas (HTML, CSS, JavaScript) e sistemas que rodam no navegador e no celular.</p>
+          </div>
+
+          <div class="surface surface-hover area-item reveal d-3">
+            <h3><span class="area-tag">03</span> Banco de Dados</h3>
+            <p>Modelagem, armazenamento seguro e consulta rápida de informações de usuários, produtos e operações.</p>
+          </div>
+
+          <div class="surface surface-hover area-item reveal d-4">
+            <h3><span class="area-tag">04</span> Redes e Nuvem</h3>
+            <p>Como computadores conversam pela internet, servidores, hospedagem e arquitetura de aplicações online.</p>
+          </div>
+
+          <div class="surface surface-hover area-item reveal d-5">
+            <h3><span class="area-tag">05</span> Engenharia e UX</h3>
+            <p>Planejamento de projetos em equipe, levantamento de requisitos e design centrado na experiência do usuário.</p>
+          </div>
+
+          <div class="surface surface-hover area-item reveal d-6">
+            <h3><span class="area-tag">06</span> Segurança Digital</h3>
+            <p>Boas práticas de proteção de dados, autenticação de usuários e prevenção contra falhas comuns.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 06: LINGUAGENS E LÓGICA -->
+    <section class="slide" data-title="Linguagens e lógica" aria-label="Slide 6: Linguagens e lógica">
+      <div class="slide-inner split-2">
+        <div>
+          <div class="eyebrow reveal d-1">Pensamento Computacional</div>
+          <h2 class="slide-title reveal d-2">Linguagens mudam. A <span class="accent-text">lógica</span> permanece.</h2>
+          <p class="slide-subtitle reveal d-3" style="margin-bottom: 20px;">
+            Programar não é decorar comandos difíceis. É organizar decisões simples em sequência: guardar informações em variáveis, testar condições e repetir tarefas com precisão.
+          </p>
+          <div class="surface reveal d-4">
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">
+              Quando você domina a lógica em <strong style="color: var(--text-primary);">Python</strong> ou <strong style="color: var(--text-primary);">JavaScript</strong>, aprende facilmente qualquer outra tecnologia do futuro.
+            </p>
+          </div>
+        </div>
+
+        <div class="code-showcase reveal d-3">
+          <div class="code-header">
+            <span>exemplo_logica.py</span>
+            <span>Python 3</span>
+          </div>
+          <pre class="code-body selectable"><code><span class="com"># Exemplo real de decisão lógica em um sistema escolar</span>
+<span class="kw">def</span> <span class="fn">verificar_acesso</span>(nome, nota_final, frequencia):
+    <span class="kw">if</span> nota_final >= <span class="num">6.0</span> <span class="kw">and</span> frequencia >= <span class="num">75</span>:
+        <span class="kw">return</span> <span class="str">f"Parabéns, {nome}! Aprovado no módulo."</span>
+    <span class="kw">elif</span> frequencia < <span class="num">75</span>:
+        <span class="kw">return</span> <span class="str">f"{nome}, atenção à frequência mínima."</span>
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="str">f"{nome}, agendada revisão de reforço."</span>
+
+resultado = verificar_acesso(<span class="str">"Camila"</span>, <span class="num">8.5</span>, <span class="num">92</span>)
+<span class="fn">print</span>(resultado)</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 07: APRENDER FAZENDO -->
+    <section class="slide" data-title="Aprender fazendo" aria-label="Slide 7: Aprender fazendo">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Metodologia Prática</div>
+        <h2 class="slide-title reveal d-2">Aprender fazendo: do primeiro teste ao projeto próprio</h2>
+        <p class="slide-subtitle reveal d-3">
+          Ninguém aprende a programar apenas lendo slides. No curso, você evolui em três etapas contínuas.
+        </p>
+
+        <div class="pillars-3">
+          <div class="surface surface-hover pillar-card pillar-1 reveal d-1">
+            <div>
+              <div class="flow-num">PASSO 01</div>
+              <h3 style="font-family: var(--font-display); font-size: 1.45rem; margin-bottom: 10px;">Ver</h3>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">
+              Analisar códigos reais, entender como cada linha funciona e observar sistemas em operação.
+            </p>
+          </div>
+
+          <div class="surface surface-hover pillar-card pillar-2 reveal d-2">
+            <div>
+              <div class="flow-num">PASSO 02</div>
+              <h3 style="font-family: var(--font-display); font-size: 1.45rem; margin-bottom: 10px;">Experimentar</h3>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">
+              Alterar parâmetros, testar hipóteses, errar sem medo, depurar falhas e descobrir o porquê de cada comportamento.
+            </p>
+          </div>
+
+          <div class="surface surface-hover pillar-card pillar-3 reveal d-3">
+            <div>
+              <div class="flow-num">PASSO 03</div>
+              <h3 style="font-family: var(--font-display); font-size: 1.45rem; margin-bottom: 10px;">Criar</h3>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-primary);">
+              Projetar e construir seus próprios aplicativos, sites e ferramentas do zero para resolver problemas reais da escola e da comunidade.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 08: CARREIRAS -->
+    <section class="slide" data-title="Carreiras em Tecnologia" aria-label="Slide 8: Carreiras">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Horizonte Profissional</div>
+        <h2 class="slide-title reveal d-2">Mapa de possibilidades na área de tecnologia</h2>
+        <p class="slide-subtitle reveal d-3">
+          A base técnica abre portas para diferentes perfis — desde quem gosta de código até quem prefere design, dados ou gestão.
+        </p>
+
+        <div class="careers-grid">
+          <div class="surface surface-hover reveal d-1">
+            <div class="career-focus">CONSTRUÇÃO DE SOFTWARE</div>
+            <div class="career-role">Desenvolvedor(a) Web & Mobile</div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Cria sites, sistemas internos e aplicativos usados em computadores e smartphones.</p>
+          </div>
+
+          <div class="surface surface-hover reveal d-2">
+            <div class="career-focus">ANÁLISE E ESTRATÉGIA</div>
+            <div class="career-role">Engenheiro(a) de Dados</div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Organiza grandes volumes de informação para ajudar empresas e instituições a tomarem decisões.</p>
+          </div>
+
+          <div class="surface surface-hover reveal d-3">
+            <div class="career-focus">PROTEÇÃO E CONFIANÇA</div>
+            <div class="career-role">Analista de Cibersegurança</div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Identifica vulnerabilidades e protege redes, sistemas e dados contra ataques digitais.</p>
+          </div>
+
+          <div class="surface surface-hover reveal d-4">
+            <div class="career-focus">INFRAESTRUTURA ESCALÁVEL</div>
+            <div class="career-role">Especialista em Nuvem & DevOps</div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Mantém servidores e plataformas online funcionando com estabilidade e velocidade.</p>
+          </div>
+
+          <div class="surface surface-hover reveal d-5">
+            <div class="career-focus">INTERAÇÃO HUMANA</div>
+            <div class="career-role">Designer de Produto (UX/UI)</div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Projeta interfaces intuitivas, acessíveis e agradáveis para facilitar a vida de quem usa o sistema.</p>
+          </div>
+
+          <div class="surface surface-hover reveal d-6">
+            <div class="career-focus">AUTOMATIZAÇÃO INTELIGENTE</div>
+            <div class="career-role">Desenvolvedor(a) de IA e Automação</div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Integra modelos inteligentes e robótica de software para automatizar processos complexos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 09: QUEM TRANSFORMOU A TECNOLOGIA (ABERTURA) -->
+    <section class="slide" data-title="Quem transformou a tecnologia" aria-label="Slide 9: Quem transformou a tecnologia">
+      <div class="slide-inner cinematic-center">
+        <div class="eyebrow reveal d-1">História Real da Computação</div>
+        <h2 class="cinematic-quote reveal d-2">
+          Nenhuma grande plataforma nasceu gigante. Todas começaram com <span class="accent-text">curiosidade</span>, estudo e um problema concreto para resolver.
+        </h2>
+        <p class="slide-subtitle reveal d-3" style="margin-top: 24px;">
+          A seguir, vamos conhecer seis trajetórias diferentes — não como fórmulas mágicas de sucesso, mas como exemplos de como o aprendizado técnico abre caminhos distintos.
+        </p>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: PERFIS (6 NOMES COM ABAS INTERATIVAS) -->
+    <section class="slide" data-title="Perfis da Tecnologia (6 Trajetórias)" aria-label="Slide 10: Perfis da Tecnologia">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Trajetórias & Papéis</div>
+        <h2 class="slide-title reveal d-2" style="margin-bottom: 4px;">Diferentes perfis que moldaram a tecnologia</h2>
+
+        <div class="profile-tabs reveal d-2" role="tablist" aria-label="Selecionar perfil">
+          <button type="button" class="profile-tab active" role="tab" aria-selected="true" data-profile="gates">Bill Gates</button>
+          <button type="button" class="profile-tab" role="tab" aria-selected="false" data-profile="zuckerberg">Mark Zuckerberg</button>
+          <button type="button" class="profile-tab" role="tab" aria-selected="false" data-profile="ellison">Larry Ellison</button>
+          <button type="button" class="profile-tab" role="tab" aria-selected="false" data-profile="huang">Jensen Huang</button>
+          <button type="button" class="profile-tab" role="tab" aria-selected="false" data-profile="bezos">Jeff Bezos</button>
+          <button type="button" class="profile-tab" role="tab" aria-selected="false" data-profile="musk">Elon Musk</button>
+        </div>
+
+        <div class="surface profile-panel reveal d-3" id="profileContent" aria-live="polite">
+          <!-- Preenchido dinamicamente via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: ANTES DA EMPRESA EXISTIR (TIMELINE 8 MARCOS) -->
+    <section class="slide" data-title="Antes da empresa existir..." aria-label="Slide 11: Antes da empresa existir">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Linha do Tempo da Criação</div>
+        <h2 class="slide-title reveal d-2">Antes da empresa existir...</h2>
+        <p class="slide-subtitle reveal d-3">
+          Por trás de toda grande ferramenta digital existe uma sequência natural de evolução pessoal e técnica.
+        </p>
+
+        <div class="timeline-8">
+          <div class="t-node reveal d-1"><span>01</span><strong>Pessoa</strong><p>Um estudante curioso observando o mundo ao redor.</p></div>
+          <div class="t-node reveal d-1"><span>02</span><strong>Interesse</strong><p>A vontade de entender como as coisas funcionam por dentro.</p></div>
+          <div class="t-node reveal d-2"><span>03</span><strong>Aprendizado</strong><p>Estudo de lógica, leitura, prática e tentativa e erro.</p></div>
+          <div class="t-node reveal d-2"><span>04</span><strong>Primeiro projeto</strong><p>Um programa simples feito no quarto ou no laboratório da escola.</p></div>
+          <div class="t-node reveal d-3"><span>05</span><strong>Problema</strong><p>A percepção de uma dificuldade real enfrentada por outras pessoas.</p></div>
+          <div class="t-node reveal d-3"><span>06</span><strong>Solução</strong><p>A adaptação do conhecimento técnico para resolver aquela dor.</p></div>
+          <div class="t-node reveal d-4"><span>07</span><strong>Empresa</strong><p>A organização de uma equipe para manter e evoluir o sistema.</p></div>
+          <div class="t-node reveal d-4" style="border-color: var(--accent-border);"><span>08</span><strong>Impacto</strong><p>Milhares ou milhões de pessoas usando a solução todos os dias.</p></div>
+        </div>
+
+        <div class="lesson-banner reveal d-5" style="margin-top: 22px; font-family: var(--font-display); font-weight: 600;">
+          Talvez o seu primeiro projeto também comece pequeno.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: DIFERENTES CAMINHOS -->
+    <section class="slide" data-title="Diferentes caminhos" aria-label="Slide 12: Diferentes caminhos">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Sem Romantização</div>
+        <h2 class="slide-title reveal d-2">Não existe um único molde para trabalhar com tecnologia</h2>
+        <p class="slide-subtitle reveal d-3">
+          Histórias famosas costumam destacar exceções. Na vida real, o sucesso profissional vem de consistência, formação e trabalho em equipe.
+        </p>
+
+        <div class="paths-grid">
+          <div class="surface reveal d-1">
+            <h3 style="font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 10px;">Formação Técnica + Graduação</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">
+              A maioria dos engenheiros e desenvolvedores constrói carreira sólida combinando ensino técnico, universidade, estágios e atualização constante.
+            </p>
+          </div>
+
+          <div class="surface reveal d-2">
+            <h3 style="font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 10px;">Perfil Técnico vs. Perfil de Produto</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">
+              Alguns profissionais se especializam profundamente em código e arquitetura; outros lideram equipes, analisam negócios ou desenham interfaces.
+            </p>
+          </div>
+
+          <div class="surface reveal d-3">
+            <h3 style="font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 10px;">Carreira Corporativa ou Empreendedorismo</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">
+              Você não precisa fundar uma multinacional para ter impacto: atuar em equipes de tecnologia em saúde, educação, indústria ou governo transforma vidas.
+            </p>
+          </div>
+
+          <div class="surface reveal d-4" style="border-color: var(--accent-border);">
+            <h3 style="font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 10px;">O Ponto em Comum</h3>
+            <p style="font-size: 0.9rem; color: var(--text-primary);">
+              Saber como sistemas funcionam dá autonomia intelectual para escolher seu caminho em qualquer profissão do século XXI.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: EXPERIMENTE PROGRAMAR 01 — CALCULADORA DE IMC -->
+    <section class="slide" data-title="Experimente 01: Calculadora de IMC" aria-label="Slide 13: Calculadora de IMC">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Experimente Programar · 01 / 04</div>
+        <h2 class="slide-title reveal d-2">Calculadora de IMC em Tempo Real</h2>
+        <p class="slide-subtitle reveal d-3">
+          Digite seu peso e sua altura (aceita vírgula como <strong>1,75</strong> ou centímetros como <strong>175</strong>) e observe a lógica matemática e o código Python reagindo juntos.
+        </p>
+
+        <div class="lab-layout reveal d-4">
+          <div class="surface">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <div class="form-group">
+                <label for="imcPeso">Peso (kg)</label>
+                <input type="text" id="imcPeso" class="lab-input" value="68,5" inputmode="decimal" placeholder="Ex: 68,5" />
+              </div>
+              <div class="form-group">
+                <label for="imcAltura">Altura (m ou cm)</label>
+                <input type="text" id="imcAltura" class="lab-input" value="1,72" inputmode="decimal" placeholder="Ex: 1,72 ou 172" />
+              </div>
+            </div>
+
+            <div id="imcError" class="error-msg" role="alert" aria-live="polite"></div>
+
+            <div class="lab-result-box" id="imcResultBox" aria-live="polite">
+              <!-- Preenchido via JS -->
+            </div>
+
+            <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 12px;">
+              Aviso educativo: o Índice de Massa Corporal (OMS) é apenas uma referência matemática inicial e não substitui avaliação médica ou nutricional.
+            </p>
+          </div>
+
+          <div class="code-showcase">
+            <div class="code-header">
+              <span>calculo_imc.py</span>
+              <span>Código sincronizado</span>
+            </div>
+            <pre class="code-body selectable" id="imcCodeView"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: EXPERIMENTE PROGRAMAR 02 — JOGO DE ADIVINHAÇÃO -->
+    <section class="slide" data-title="Experimente 02: Jogo de Adivinhação" aria-label="Slide 14: Jogo de Adivinhação">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Experimente Programar · 02 / 04</div>
+        <h2 class="slide-title reveal d-2">Jogo de Adivinhação (1 a 100)</h2>
+        <p class="slide-subtitle reveal d-3">
+          O computador sorteou um número secreto. Tente descobrir usando lógica de busca e veja como variáveis, repetições e condições controlam o jogo.
+        </p>
+
+        <div class="lab-layout reveal d-4">
+          <div class="surface">
+            <div style="display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap;">
+              <div class="form-group" style="flex: 1; min-width: 140px; margin-bottom: 0;">
+                <label for="guessInput">Seu palpite (1 a 100)</label>
+                <input type="number" id="guessInput" class="lab-input" min="1" max="100" placeholder="Digite um número" />
+              </div>
+              <button type="button" class="lab-btn" id="btnGuess">Testar Palpite</button>
+              <button type="button" class="lab-btn secondary" id="btnNewGame">Novo Jogo</button>
+            </div>
+
+            <div class="lab-result-box" id="guessFeedback" aria-live="polite">
+              Digite um número entre 1 e 100 e clique em <strong>Testar Palpite</strong>.
+            </div>
+
+            <div style="margin-top: 12px; display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--text-secondary);">
+              <span>Tentativas: <strong id="guessCount" style="color: var(--accent);">0</strong></span>
+              <span id="guessHistory" style="font-family: var(--font-mono); font-size: 0.78rem;">Palpites: —</span>
+            </div>
+          </div>
+
+          <div class="code-showcase">
+            <div class="code-header">
+              <span>adivinhacao.py</span>
+              <span>Condições & Repetição</span>
+            </div>
+            <pre class="code-body selectable" id="guessCodeView"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: EXPERIMENTE PROGRAMAR 03 — ALTERE O CÓDIGO -->
+    <section class="slide" data-title="Experimente 03: Altere o código" aria-label="Slide 15: Altere o código">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Experimente Programar · 03 / 04</div>
+        <h2 class="slide-title reveal d-2">Sua primeira alteração em código</h2>
+        <p class="slide-subtitle reveal d-3">
+          Troque o valor da variável <code>nome</code> abaixo pelo seu próprio nome e clique em <strong>EXECUTAR</strong> para ver o programa responder.
+        </p>
+
+        <div class="lab-layout reveal d-4">
+          <div class="surface">
+            <div class="form-group">
+              <label for="quickNameInput">Valor da variável <code>nome</code>:</label>
+              <input type="text" id="quickNameInput" class="lab-input" value="Sávio" maxlength="40" />
+            </div>
+
+            <div class="code-showcase" style="margin-bottom: 14px;">
+              <div class="code-header"><span>saudacao.py</span><span>2 linhas</span></div>
+              <pre class="code-body selectable" id="quickCodePreview"></pre>
+            </div>
+
+            <button type="button" class="lab-btn" id="btnRunQuick">EXECUTAR</button>
+          </div>
+
+          <div class="surface">
+            <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px;">SAÍDA DO PROGRAMA (CONSOLE)</div>
+            <div class="terminal-out" id="quickTerminal" style="border: 1px solid var(--border-hairline); border-radius: var(--radius-sm); min-height: 150px; font-size: 1.05rem;">Clique em EXECUTAR para rodar o código...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: EXPERIMENTE PROGRAMAR 04 — EDITOR DE CÓDIGO INTERATIVO -->
+    <section class="slide" data-title="Experimente 04: Editor de Código" aria-label="Slide 16: Editor de Código">
+      <div class="slide-inner">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;">
+          <div>
+            <div class="eyebrow reveal d-1">Experimente Programar · 04 / 04</div>
+            <h2 class="slide-title reveal d-2" style="margin-bottom: 4px;">Editor de Código Interativo</h2>
+          </div>
+          <div class="sim-badge reveal d-2">Ambiente simulado de Python no navegador (suporta print, variáveis e if/else)</div>
+        </div>
+
+        <div class="editor-shell reveal d-3">
+          <div class="editor-toolbar">
+            <div class="editor-presets" role="group" aria-label="Exemplos prontos">
+              <button type="button" class="preset-btn active" data-preset="0">1. Print simples</button>
+              <button type="button" class="preset-btn" data-preset="1">2. Variável com nome</button>
+              <button type="button" class="preset-btn" data-preset="2">3. If / Else (Idade e Voto)</button>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="lab-btn secondary" id="btnResetEditor" style="min-height: 38px; padding: 0 14px; font-size: 0.82rem;">RESETAR</button>
+              <button type="button" class="lab-btn" id="btnRunEditor" style="min-height: 38px; padding: 0 18px; font-size: 0.82rem;">EXECUTAR</button>
+            </div>
+          </div>
+
+          <div class="editor-main">
+            <div class="line-numbers" id="editorLineNumbers" aria-hidden="true">1</div>
+            <div class="code-overlay-wrap">
+              <pre class="code-highlight-layer" id="editorHighlight" aria-hidden="true"></pre>
+              <textarea id="editorTextarea" class="code-textarea" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Editor de código Python simulado"></textarea>
+            </div>
+          </div>
+
+          <div class="terminal-out" id="editorOutput" aria-live="polite">Saída pronta. Escolha um exemplo ou edite o código e clique em EXECUTAR.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: PROJETOS QUE VOCÊ PODE CRIAR -->
+    <section class="slide" data-title="Projetos que você pode criar" aria-label="Slide 17: Projetos que você pode criar">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Da Sala de Aula para o Mundo Real</div>
+        <h2 class="slide-title reveal d-2">Projetos que você já consegue construir no curso</h2>
+        <p class="slide-subtitle reveal d-3">
+          Ao longo dos módulos, os alunos deixam de ser apenas usuários e criam ferramentas úteis para a escola e para a cidade.
+        </p>
+
+        <div class="areas-grid">
+          <div class="surface surface-hover reveal d-1">
+            <div class="flow-num">PROJETO 01</div>
+            <h3 style="font-family: var(--font-display); font-size: 1.08rem; margin-bottom: 6px;">Organizador Escolar</h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary);">Aplicativo web para gerenciar horários de provas, entregas de trabalhos e avisos da turma.</p>
+          </div>
+
+          <div class="surface surface-hover reveal d-2">
+            <div class="flow-num">PROJETO 02</div>
+            <h3 style="font-family: var(--font-display); font-size: 1.08rem; margin-bottom: 6px;">Sistema para Comércio Local</h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary);">Controle de estoque, catálogo digital e pedidos para pequenos empreendedores do bairro.</p>
+          </div>
+
+          <div class="surface surface-hover reveal d-3">
+            <div class="flow-num">PROJETO 03</div>
+            <h3 style="font-family: var(--font-display); font-size: 1.08rem; margin-bottom: 6px;">Monitoramento Ambiental</h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary);">Painel conectado a sensores para acompanhar temperatura, umidade e economia de água na escola.</p>
+          </div>
+
+          <div class="surface surface-hover reveal d-4">
+            <div class="flow-num">PROJETO 04</div>
+            <h3 style="font-family: var(--font-display); font-size: 1.08rem; margin-bottom: 6px;">Portal de Eventos & Feiras</h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary);">Plataforma com inscrição online, programação interativa e votação de projetos na feira de ciências.</p>
+          </div>
+
+          <div class="surface surface-hover reveal d-5">
+            <div class="flow-num">PROJETO 05</div>
+            <h3 style="font-family: var(--font-display); font-size: 1.08rem; margin-bottom: 6px;">Assistente de Estudos</h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary);">Gerador de simulados, flashcards inteligentes e acompanhamento de metas de revisão.</p>
+          </div>
+
+          <div class="surface surface-hover reveal d-6" style="border-color: var(--accent-border);">
+            <div class="flow-num">SEU PROJETO</div>
+            <h3 style="font-family: var(--font-display); font-size: 1.08rem; margin-bottom: 6px;">A Sua Própria Ideia</h3>
+            <p style="font-size: 0.88rem; color: var(--text-primary);">Veja a seguir os projetos reais de oito estudantes do curso.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDES 18 A 25: OITO PÁGINAS DE PROJETOS DE ALUNOS (1 FOTO POR ALUNO) -->
+    <!-- SLIDE 18: ALUNO 01 — KELLY -->
+    <section class="slide" data-title="Projeto 01 · Kelly" aria-label="Slide 18: Projeto de Kelly">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Portfólio Estudantil · 01 / 08 (Clique nos textos ou fotos para personalizar)</div>
+        <div class="student-project-layout reveal d-2">
+          <div class="student-photo-col">
+            <div class="student-photo-box">
+              <div class="photo-slot" data-photo-key="aluno_kelly" role="button" tabindex="0" aria-label="Foto de Kelly. Clique para adicionar ou alterar."></div>
+            </div>
+          </div>
+          <div>
+            <div class="student-header-row">
+              <div>
+                <h2 class="editable-field" contenteditable="true" data-text-key="p1_titulo" style="font-family: var(--font-display); font-size: 1.55rem; font-weight: 700;">Nome do projeto</h2>
+                <p class="editable-field" contenteditable="true" data-text-key="p1_aluno" style="font-size: 0.92rem; color: var(--accent);">Kelly · Curso Técnico em Sistemas</p>
+              </div>
+            </div>
+
+            <div class="project-fields-grid">
+              <div class="proj-field-card">
+                <h4>Problema</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p1_problema" style="font-size: 0.85rem; color: var(--text-secondary);">Descreva o problema que o projeto resolve.</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Solução</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p1_solucao" style="font-size: 0.85rem; color: var(--text-secondary);">Descreva a solução desenvolvida.</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Tecnologias</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p1_tech" style="font-size: 0.85rem; color: var(--text-secondary);">HTML, CSS, JavaScript...</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Resultado</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p1_resultado" style="font-size: 0.85rem; color: var(--text-secondary);">Qual foi o resultado alcançado.</p>
+              </div>
+            </div>
+            <div class="proj-link-row">
+              <a class="proj-link empty" data-link-key="p1_link" role="button" tabindex="0" target="_blank" rel="noopener noreferrer"><span class="proj-link-label">Adicionar link do projeto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              <button type="button" class="proj-link-edit" data-link-key="p1_link">Editar link</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 19: ALUNO 02 — VITORIA -->
+    <section class="slide" data-title="Projeto 02 · Vitoria" aria-label="Slide 19: Projeto de Vitoria">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Portfólio Estudantil · 02 / 08 (Clique nos textos ou fotos para personalizar)</div>
+        <div class="student-project-layout reveal d-2">
+          <div>
+            <div class="student-header-row">
+              <div>
+                <h2 class="editable-field" contenteditable="true" data-text-key="p2_titulo" style="font-family: var(--font-display); font-size: 1.55rem; font-weight: 700;">Nome do projeto</h2>
+                <p class="editable-field" contenteditable="true" data-text-key="p2_aluno" style="font-size: 0.92rem; color: var(--accent);">Vitoria · Curso Técnico em Sistemas</p>
+              </div>
+            </div>
+
+            <div class="project-fields-grid">
+              <div class="proj-field-card">
+                <h4>Problema</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p2_problema" style="font-size: 0.85rem; color: var(--text-secondary);">Descreva o problema que o projeto resolve.</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Solução</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p2_solucao" style="font-size: 0.85rem; color: var(--text-secondary);">Descreva a solução desenvolvida.</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Tecnologias</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p2_tech" style="font-size: 0.85rem; color: var(--text-secondary);">HTML, CSS, JavaScript...</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Resultado</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p2_resultado" style="font-size: 0.85rem; color: var(--text-secondary);">Qual foi o resultado alcançado.</p>
+              </div>
+            </div>
+            <div class="proj-link-row">
+              <a class="proj-link empty" data-link-key="p2_link" role="button" tabindex="0" target="_blank" rel="noopener noreferrer"><span class="proj-link-label">Adicionar link do projeto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              <button type="button" class="proj-link-edit" data-link-key="p2_link">Editar link</button>
+            </div>
+          </div>
+          <div class="student-photo-col">
+            <div class="student-photo-box">
+              <div class="photo-slot" data-photo-key="aluno_vitoria" role="button" tabindex="0" aria-label="Foto de Vitoria. Clique para adicionar ou alterar."></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 20: ALUNO 03 — RYKELLMY -->
+    <section class="slide" data-title="Projeto 03 · Rykellmy" aria-label="Slide 20: Projeto de Rykellmy">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Portfólio Estudantil · 03 / 08 (Clique nos textos ou fotos para personalizar)</div>
+        <div class="student-project-layout reveal d-2">
+          <div class="student-photo-col">
+            <div class="student-photo-box">
+              <div class="photo-slot" data-photo-key="aluno_rykellmy" role="button" tabindex="0" aria-label="Foto de Rykellmy. Clique para adicionar ou alterar."></div>
+            </div>
+          </div>
+          <div>
+            <div class="student-header-row">
+              <div>
+                <h2 class="editable-field" contenteditable="true" data-text-key="p3_titulo" style="font-family: var(--font-display); font-size: 1.55rem; font-weight: 700;">Nome do projeto</h2>
+                <p class="editable-field" contenteditable="true" data-text-key="p3_aluno" style="font-size: 0.92rem; color: var(--accent);">Rykellmy · Curso Técnico em Sistemas</p>
+              </div>
+            </div>
+
+            <div class="project-fields-grid">
+              <div class="proj-field-card">
+                <h4>Problema</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p3_problema" style="font-size: 0.85rem; color: var(--text-secondary);">Descreva o problema que o projeto resolve.</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Solução</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p3_solucao" style="font-size: 0.85rem; color: var(--text-secondary);">Descreva a solução desenvolvida.</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Tecnologias</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p3_tech" style="font-size: 0.85rem; color: var(--text-secondary);">HTML, CSS, JavaScript...</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Resultado</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p3_resultado" style="font-size: 0.85rem; color: var(--text-secondary);">Qual foi o resultado alcançado.</p>
+              </div>
+            </div>
+            <div class="proj-link-row">
+              <a class="proj-link empty" data-link-key="p3_link" role="button" tabindex="0" target="_blank" rel="noopener noreferrer"><span class="proj-link-label">Adicionar link do projeto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              <button type="button" class="proj-link-edit" data-link-key="p3_link">Editar link</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 21: ALUNO 04 — LAECYO -->
+    <section class="slide" data-title="Projeto 04 · Laecyo" aria-label="Slide 21: Projeto de Laecyo">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Portfólio Estudantil · 04 / 08 (Clique nos textos ou fotos para personalizar)</div>
+        <div class="student-project-layout reveal d-2">
+          <div>
+            <div class="student-header-row">
+              <div>
+                <h2 class="editable-field" contenteditable="true" data-text-key="p4_titulo" style="font-family: var(--font-display); font-size: 1.55rem; font-weight: 700;">Nome do projeto</h2>
+                <p class="editable-field" contenteditable="true" data-text-key="p4_aluno" style="font-size: 0.92rem; color: var(--accent);">Laecyo · Curso Técnico em Sistemas</p>
+              </div>
+            </div>
+
+            <div class="project-fields-grid">
+              <div class="proj-field-card">
+                <h4>Problema</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p4_problema" style="font-size: 0.85rem; color: var(--text-secondary);">Descreva o problema que o projeto resolve.</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Solução</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p4_solucao" style="font-size: 0.85rem; color: var(--text-secondary);">Descreva a solução desenvolvida.</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Tecnologias</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p4_tech" style="font-size: 0.85rem; color: var(--text-secondary);">HTML, CSS, JavaScript...</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Resultado</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p4_resultado" style="font-size: 0.85rem; color: var(--text-secondary);">Qual foi o resultado alcançado.</p>
+              </div>
+            </div>
+            <div class="proj-link-row">
+              <a class="proj-link empty" data-link-key="p4_link" role="button" tabindex="0" target="_blank" rel="noopener noreferrer"><span class="proj-link-label">Adicionar link do projeto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              <button type="button" class="proj-link-edit" data-link-key="p4_link">Editar link</button>
+            </div>
+          </div>
+          <div class="student-photo-col">
+            <div class="student-photo-box">
+              <div class="photo-slot" data-photo-key="aluno_laecyo" role="button" tabindex="0" aria-label="Foto de Laecyo. Clique para adicionar ou alterar."></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 22: ALUNO 05 — RAYLA -->
+    <section class="slide" data-title="Projeto 05 · Rayla" aria-label="Slide 22: Projeto de Rayla">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Portfólio Estudantil · 05 / 08 (Clique nos textos ou fotos para personalizar)</div>
+        <div class="student-project-layout reveal d-2">
+          <div class="student-photo-col">
+            <div class="student-photo-box">
+              <div class="photo-slot" data-photo-key="aluno_rayla" role="button" tabindex="0" aria-label="Foto de Rayla. Clique para adicionar ou alterar."></div>
+            </div>
+          </div>
+          <div>
+            <div class="student-header-row">
+              <div>
+                <h2 class="editable-field" contenteditable="true" data-text-key="p5_titulo" style="font-family: var(--font-display); font-size: 1.55rem; font-weight: 700;">Nome do projeto</h2>
+                <p class="editable-field" contenteditable="true" data-text-key="p5_aluno" style="font-size: 0.92rem; color: var(--accent);">Rayla · Curso Técnico em Sistemas</p>
+              </div>
+            </div>
+
+            <div class="project-fields-grid">
+              <div class="proj-field-card">
+                <h4>Problema</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p5_problema" style="font-size: 0.85rem; color: var(--text-secondary);">Descreva o problema que o projeto resolve.</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Solução</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p5_solucao" style="font-size: 0.85rem; color: var(--text-secondary);">Descreva a solução desenvolvida.</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Tecnologias</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p5_tech" style="font-size: 0.85rem; color: var(--text-secondary);">HTML, CSS, JavaScript...</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Resultado</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p5_resultado" style="font-size: 0.85rem; color: var(--text-secondary);">Qual foi o resultado alcançado.</p>
+              </div>
+            </div>
+            <div class="proj-link-row">
+              <a class="proj-link empty" data-link-key="p5_link" role="button" tabindex="0" target="_blank" rel="noopener noreferrer"><span class="proj-link-label">Adicionar link do projeto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              <button type="button" class="proj-link-edit" data-link-key="p5_link">Editar link</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 23: ALUNO 06 — FELIPE -->
+    <section class="slide" data-title="Projeto 06 · Felipe" aria-label="Slide 23: Projeto de Felipe">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Portfólio Estudantil · 06 / 08 (Clique nos textos ou fotos para personalizar)</div>
+        <div class="student-project-layout reveal d-2">
+          <div>
+            <div class="student-header-row">
+              <div>
+                <h2 class="editable-field" contenteditable="true" data-text-key="p6_titulo" style="font-family: var(--font-display); font-size: 1.55rem; font-weight: 700;">Nome do projeto</h2>
+                <p class="editable-field" contenteditable="true" data-text-key="p6_aluno" style="font-size: 0.92rem; color: var(--accent);">Felipe · Curso Técnico em Sistemas</p>
+              </div>
+            </div>
+
+            <div class="project-fields-grid">
+              <div class="proj-field-card">
+                <h4>Problema</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p6_problema" style="font-size: 0.85rem; color: var(--text-secondary);">Descreva o problema que o projeto resolve.</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Solução</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p6_solucao" style="font-size: 0.85rem; color: var(--text-secondary);">Descreva a solução desenvolvida.</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Tecnologias</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p6_tech" style="font-size: 0.85rem; color: var(--text-secondary);">HTML, CSS, JavaScript...</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Resultado</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p6_resultado" style="font-size: 0.85rem; color: var(--text-secondary);">Qual foi o resultado alcançado.</p>
+              </div>
+            </div>
+            <div class="proj-link-row">
+              <a class="proj-link empty" data-link-key="p6_link" role="button" tabindex="0" target="_blank" rel="noopener noreferrer"><span class="proj-link-label">Adicionar link do projeto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              <button type="button" class="proj-link-edit" data-link-key="p6_link">Editar link</button>
+            </div>
+          </div>
+          <div class="student-photo-col">
+            <div class="student-photo-box">
+              <div class="photo-slot" data-photo-key="aluno_felipe" role="button" tabindex="0" aria-label="Foto de Felipe. Clique para adicionar ou alterar."></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 24: ALUNO 07 — ANA KAROLYNE -->
+    <section class="slide" data-title="Projeto 07 · Ana Karolyne" aria-label="Slide 24: Projeto de Ana Karolyne">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Portfólio Estudantil · 07 / 08 (Clique nos textos ou fotos para personalizar)</div>
+        <div class="student-project-layout reveal d-2">
+          <div class="student-photo-col">
+            <div class="student-photo-box">
+              <div class="photo-slot" data-photo-key="aluno_ana_karolyne" role="button" tabindex="0" aria-label="Foto de Ana Karolyne. Clique para adicionar ou alterar."></div>
+            </div>
+          </div>
+          <div>
+            <div class="student-header-row">
+              <div>
+                <h2 class="editable-field" contenteditable="true" data-text-key="p7_titulo" style="font-family: var(--font-display); font-size: 1.55rem; font-weight: 700;">Nome do projeto</h2>
+                <p class="editable-field" contenteditable="true" data-text-key="p7_aluno" style="font-size: 0.92rem; color: var(--accent);">Ana Karolyne · Curso Técnico em Sistemas</p>
+              </div>
+            </div>
+
+            <div class="project-fields-grid">
+              <div class="proj-field-card">
+                <h4>Problema</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p7_problema" style="font-size: 0.85rem; color: var(--text-secondary);">Descreva o problema que o projeto resolve.</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Solução</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p7_solucao" style="font-size: 0.85rem; color: var(--text-secondary);">Descreva a solução desenvolvida.</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Tecnologias</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p7_tech" style="font-size: 0.85rem; color: var(--text-secondary);">HTML, CSS, JavaScript...</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Resultado</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p7_resultado" style="font-size: 0.85rem; color: var(--text-secondary);">Qual foi o resultado alcançado.</p>
+              </div>
+            </div>
+            <div class="proj-link-row">
+              <a class="proj-link empty" data-link-key="p7_link" role="button" tabindex="0" target="_blank" rel="noopener noreferrer"><span class="proj-link-label">Adicionar link do projeto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              <button type="button" class="proj-link-edit" data-link-key="p7_link">Editar link</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 25: ALUNO 08 — ELOISY -->
+    <section class="slide" data-title="Projeto 08 · Eloisy" aria-label="Slide 25: Projeto de Eloisy">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">Portfólio Estudantil · 08 / 08 (Clique nos textos ou fotos para personalizar)</div>
+        <div class="student-project-layout reveal d-2">
+          <div>
+            <div class="student-header-row">
+              <div>
+                <h2 class="editable-field" contenteditable="true" data-text-key="p8_titulo" style="font-family: var(--font-display); font-size: 1.55rem; font-weight: 700;">Nome do projeto</h2>
+                <p class="editable-field" contenteditable="true" data-text-key="p8_aluno" style="font-size: 0.92rem; color: var(--accent);">Eloisy · Curso Técnico em Sistemas</p>
+              </div>
+            </div>
+
+            <div class="project-fields-grid">
+              <div class="proj-field-card">
+                <h4>Problema</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p8_problema" style="font-size: 0.85rem; color: var(--text-secondary);">Descreva o problema que o projeto resolve.</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Solução</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p8_solucao" style="font-size: 0.85rem; color: var(--text-secondary);">Descreva a solução desenvolvida.</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Tecnologias</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p8_tech" style="font-size: 0.85rem; color: var(--text-secondary);">HTML, CSS, JavaScript...</p>
+              </div>
+              <div class="proj-field-card">
+                <h4>Resultado</h4>
+                <p class="editable-field" contenteditable="true" data-text-key="p8_resultado" style="font-size: 0.85rem; color: var(--text-secondary);">Qual foi o resultado alcançado.</p>
+              </div>
+            </div>
+            <div class="proj-link-row">
+              <a class="proj-link empty" data-link-key="p8_link" role="button" tabindex="0" target="_blank" rel="noopener noreferrer"><span class="proj-link-label">Adicionar link do projeto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              <button type="button" class="proj-link-edit" data-link-key="p8_link">Editar link</button>
+            </div>
+          </div>
+          <div class="student-photo-col">
+            <div class="student-photo-box">
+              <div class="photo-slot" data-photo-key="aluno_eloisy" role="button" tabindex="0" aria-label="Foto de Eloisy. Clique para adicionar ou alterar."></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 26: TECNOLOGIAS EMERGENTES -->
+    <section class="slide" data-title="Tecnologias emergentes" aria-label="Slide 26: Tecnologias emergentes">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d-1">O Futuro Construído Hoje</div>
+        <h2 class="slide-title reveal d-2">Tecnologias emergentes conectadas a Sistemas</h2>
+        <p class="slide-subtitle reveal d-3">
+          Todas as inovações que estão transformando a sociedade dependem de uma base sólida em programação, dados e arquitetura de software.
+        </p>
+
+        <div class="tech-grid">
+          <div class="surface surface-hover reveal d-1">
+            <div class="flow-num">01</div>
+            <h3 style="font-family: var(--font-display); font-size: 1.06rem; margin-bottom: 6px;">Inteligência Artificial</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Modelos que reconhecem padrões, auxiliam diagnósticos e ampliam a produtividade humana.</p>
+          </div>
+
+          <div class="surface surface-hover reveal d-2">
+            <div class="flow-num">02</div>
+            <h3 style="font-family: var(--font-display); font-size: 1.06rem; margin-bottom: 6px;">Robótica</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Sistemas embarcados que unem sensores, motores e código para agir no mundo físico.</p>
+          </div>
+
+          <div class="surface surface-hover reveal d-3">
+            <div class="flow-num">03</div>
+            <h3 style="font-family: var(--font-display); font-size: 1.06rem; margin-bottom: 6px;">Internet das Coisas (IoT)</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Objetos conectados enviando dados em tempo real para casas, cidades e agricultura inteligente.</p>
+          </div>
+
+          <div class="surface surface-hover reveal d-4">
+            <div class="flow-num">04</div>
+            <h3 style="font-family: var(--font-display); font-size: 1.06rem; margin-bottom: 6px;">Computação em Nuvem</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Processamento e armazenamento global acessível de qualquer dispositivo conectado.</p>
+          </div>
+
+          <div class="surface surface-hover reveal d-5">
+            <div class="flow-num">05</div>
+            <h3 style="font-family: var(--font-display); font-size: 1.06rem; margin-bottom: 6px;">Realidade Aumentada</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Camadas digitais interativas sobrepostas ao ambiente real para educação, saúde e engenharia.</p>
+          </div>
+
+          <div class="surface surface-hover reveal d-6">
+            <div class="flow-num">06</div>
+            <h3 style="font-family: var(--font-display); font-size: 1.06rem; margin-bottom: 6px;">Cibersegurança</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Defesa ativa de infraestruturas críticas, privacidade de dados e integridade digital.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 27: COMPOSIÇÃO CINEMATOGRÁFICA -->
+    <section class="slide" data-title="Seu primeiro projeto" aria-label="Slide 27: Mensagem de encerramento">
+      <div class="slide-inner cinematic-center" data-parallax>
+        <div class="eyebrow reveal d-1">Reflexão Final</div>
+        <h2 class="cinematic-quote reveal d-2">
+          Talvez o seu primeiro projeto também <span class="accent-text">comece pequeno</span>.
+        </h2>
+        <p class="slide-subtitle reveal d-3" style="margin-top: 24px;">
+          Todo desenvolvedor, engenheiro ou criador que você admira começou escrevendo uma primeira linha simples e testando uma ideia curiosa.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra de Progresso -->
+  <div class="progress-track" role="progressbar" aria-label="Progresso da apresentação" aria-valuemin="1" aria-valuemax="24" aria-valuenow="1" id="progressTrack">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- ==========================================================================
+       BARRA INFERIOR DE NAVEGAÇÃO
+       ========================================================================== -->
+  <footer class="bottombar" role="contentinfo">
+    <div class="slide-caption-bar" id="slideCaptionBar">01 · Introdução — Curso Técnico em Sistemas</div>
+
+    <div class="nav-actions">
+      <button type="button" class="nav-btn" id="btnPrev" aria-label="Slide anterior">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>Anterior</span>
+      </button>
+      <button type="button" class="nav-btn primary" id="btnNext" aria-label="Próximo slide">
+        <span>Próximo</span>
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Toast de feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==========================================================================
+       CONFIGURAÇÃO POR CÓDIGO — edite somente este bloco para colocar fotos,
+       nomes, textos e links dos projetos. Deixe '' para não alterar o item.
+       Fotos aceitas: caminho relativo ('fotos/kelly.jpg'), endereço https://
+       ou imagem embutida ('data:image/jpeg;base64,...').
+       ========================================================================== -->
+  <script>
+  window.CONFIG_APRESENTACAO = {
+    fotos: {
+      prof_savio_01: 'savio.jpeg',  prof_savio_24: '',
+      // ALUNOS — coloque a foto de cada um entre as aspas (ex.: 'fotos/kelly.jpg')
+      aluno_kelly: 'minha foto.jpeg',   // Kelly
+      aluno_vitoria: 'vitoria.jpeg',   // Vitoria
+      aluno_rykellmy: 'r.jpeg',   // Rykellmy
+      aluno_laecyo: 'l.jpeg',   // Laecyo
+      aluno_rayla: 'rayla.jpeg',   // Rayla
+      aluno_felipe: 'felipe.jpeg',   // Felipe
+      aluno_ana_karolyne: 'k.jpeg',   // Ana Karolyne
+      aluno_eloisy: 'elo.jpeg',   // Eloisy
+      // Slide 3 (cotidiano) e perfis do slide 10
+      cotidiano_transporte: 'tr.jpeg', cotidiano_saude: 'sa.png', cotidiano_pagamentos: 'pix.webp', cotidiano_streaming: 'jo.webp',
+      perfil_gates: 'bg.jpg', perfil_zuckerberg: 'mk.jpg', perfil_ellison: 'la.jpg', perfil_huang: 'jer.jpg', perfil_bezos: 'jeff.jpg', perfil_musk: 'elon.jpg'
+    },
+    textos: {
+      p1_titulo: 'Portfólio Acadêmico — Kelly Rodrigues',
+p1_aluno: 'Kelly Rodrigues',
+p1_problema: 'Apresentar de forma organizada a trajetória da estudante e os projetos desenvolvidos durante sua formação em Desenvolvimento de Sistemas.',
+p1_solucao: 'Foi criado um portfólio pessoal com apresentação da estudante e uma área dedicada aos projetos, incluindo trabalhos inspirados em Um Lugar Bem Longe Daqui, The Vampire Diaries e Outer Banks.',
+p1_tech: 'HTML, CSS E JS',
+p1_resultado: 'Um portfólio visual que demonstra a capacidade da aluna de criar páginas temáticas utilizando HTML, CSS e JavaScript, além de apresentar sua evolução, criatividade e conhecimentos no desenvolvimento web.',   // Kelly
+
+
+p2_titulo: 'Portfólio Acadêmico — Vitória',
+p2_aluno: 'Vitória',
+p2_problema: 'Organizar e apresentar a trajetória da estudante e seus projetos em um ambiente digital, utilizando temas relacionados à cultura, música e entretenimento.',
+p2_solucao: 'Foi desenvolvido um portfólio digital com apresentação da estudante e projetos relacionados a Charlie Brown Jr., Diário de uma Paixão e Música Popular Brasileira, transformando diferentes interesses culturais em páginas web.',
+p2_tech: 'HTML, CSS E JS',
+p2_resultado: 'Um portfólio personalizado que demonstra conhecimentos de desenvolvimento web, organização de conteúdo, criatividade e capacidade de transformar temas culturais em experiências digitais.',   // Vitória
+
+
+p3_titulo: 'Soluções Web — Rykellmy',
+p3_aluno: 'Rykellmy',
+p3_problema: 'Desenvolver soluções digitais para diferentes necessidades, envolvendo comércio eletrônico, divulgação musical e organização de informações no ambiente escolar.',
+p3_solucao: 'Foram desenvolvidos diferentes projetos, incluindo uma loja virtual de streetwear, uma landing page para divulgação de álbum musical e um sistema web voltado para o gerenciamento de méritos e advertências escolares.',
+p3_tech: 'HTML, CSS E JS',
+p3_resultado: 'Um conjunto diversificado de projetos que demonstra versatilidade no desenvolvimento web, explorando diferentes aplicações como e-commerce, landing pages e sistemas de gestão.',   // Rykellmy
+
+
+p4_titulo: 'Soluções Comerciais Digitais — Laecyo',
+p4_aluno: 'Laecyo',
+p4_problema: 'Facilitar a apresentação e comercialização de produtos através de soluções digitais que melhorem a experiência dos clientes e a organização das vendas.',
+p4_solucao: 'Foi desenvolvido um cardápio digital para a D’MIX BURGUER com produtos, busca, filtros, carrinho e envio de pedidos pelo WhatsApp. Também foi criada uma loja virtual de chuteiras com seleção de numeração, estoque, pesquisa, carrinho e recursos de gerenciamento.',
+p4_tech: 'HTML, CSS E JS',
+p4_resultado: 'Uma solução com aplicação comercial que demonstra conhecimentos de desenvolvimento front-end, JavaScript, criação de interfaces, e-commerce e experiência do usuário.',   // Laecyo
+
+
+p5_titulo: 'Docinho — As Meninas Superpoderosas',
+p5_aluno: 'Rayla',
+p5_problema: 'Apresentar informações sobre uma personagem de forma mais visual, organizada e atrativa, transformando um conteúdo informativo em uma experiência digital.',
+p5_solucao: 'Foi criada uma página temática dedicada à personagem Docinho, apresentando sua personalidade, características, estilo de luta, poderes, lado emocional e informações relacionadas às outras personagens.',
+p5_tech: 'HTML, CSS E JS',
+p5_resultado: 'Uma página temática que demonstra conhecimentos de estruturação de conteúdo, estilização, organização visual e desenvolvimento de uma interface web personalizada.',   // Rayla
+
+
+p6_titulo: 'Desenvolvimento de Sistemas — CETI Helvídio Nunes',
+p6_aluno: 'Felipe',
+p6_problema: 'Apresentar o Curso Técnico em Desenvolvimento de Sistemas de maneira clara e atrativa, mostrando aos estudantes o que é estudado, quais habilidades são desenvolvidas e quais possibilidades profissionais existem na área.',
+p6_solucao: 'Foi criada uma plataforma institucional com informações sobre o curso, aprendizagem prática, desenvolvimento de projetos, formação técnica, mercado de trabalho e possibilidades de carreira na área de tecnologia.',
+p6_tech: 'HTML, CSS E JS',
+p6_resultado: 'Uma apresentação digital do curso que demonstra conhecimentos de desenvolvimento front-end, organização de informações, criação de interfaces e comunicação de conteúdos relacionados à tecnologia.',   // Felipe
+
+
+p7_titulo: 'Matheus & Kauan — História, Música e Sucessos',
+p7_aluno: 'Ana Karolyne',
+p7_problema: 'Reunir informações sobre a dupla Matheus & Kauan em um único ambiente digital, facilitando o acesso à história, trajetória, músicas e principais acontecimentos da carreira.',
+p7_solucao: 'Foi desenvolvido um site com seções sobre a história da dupla, músicas, primeiros lançamentos, perguntas e respostas e conteúdos relacionados à trajetória dos artistas, utilizando recursos multimídia para complementar a experiência.',
+p7_tech: 'HTML, CSS E JS',
+p7_resultado: 'Um site informativo e multimídia que demonstra a capacidade de combinar textos, imagens, navegação e conteúdos externos em uma experiência web organizada.',   // Ana Karolyne
+
+
+p8_titulo: 'Luan Santana — História, Música e Sucesso',
+p8_aluno: 'Eloisy',
+p8_problema: 'Apresentar a trajetória do artista Luan Santana, seus principais momentos da carreira e suas músicas de forma organizada, acessível e visualmente atrativa.',
+p8_solucao: 'Foi desenvolvido um site biográfico com informações sobre o início da carreira, trajetória, principais sucessos e momento atual do artista, além de uma playlist com músicas e links para reprodução no YouTube.',
+p8_tech: 'HTML, CSS E JS',
+p8_resultado: 'Uma experiência web multimídia que demonstra conhecimentos de estruturação de páginas, estilização, navegação, organização de informações e integração com conteúdos externos.',   // Eloisy
+      end_contato: '', end_escola: '', end_site: ''
+    },
+    links: {
+      p1_link: 'https://perfil-kelly-x6zd.vercel.app',   // Kelly — cole o link do projeto (https://...)
+      p2_link: 'https://perfil-diad.vercel.app',   // Vitoria — cole o link do projeto (https://...)
+      p3_link: 'http://projeto-seven-ruby.vercel.app/',   // Rykellmy — cole o link do projeto (https://...)
+      p4_link: 'http://projetod.vercel.app',   // Laecyo — cole o link do projeto (https://...)
+      p5_link: 'https://lighthearted-moxie-0ce2e2.netlify.app',   // Rayla — cole o link do projeto (https://...)
+      p6_link: 'https://projeto-chi-green.vercel.app',   // Felipe — cole o link do projeto (https://...)
+      p7_link: 'https://zesty-pasca-899e8f.netlify.app/',   // Ana Karolyne — cole o link do projeto (https://...)
+      p8_link: 'https://steady-kitten-4cd4f5.netlify.app/',   // Eloisy — cole o link do projeto (https://...)
+    }
+  };
+
+  /* Aplica a configuração antes de a apresentação iniciar (não é preciso mexer aqui). */
+  (function () {
+    var P = 'cts_9ano_v1_', C = window.CONFIG_APRESENTACAO || {};
+    function ok(u) { return typeof u === 'string' && u.trim() && !/^\s*(javascript|vbscript):/i.test(u) && (/^data:image\//i.test(u) || !/^[a-z][a-z0-9+.-]*:/i.test(u) || /^https?:/i.test(u)); }
+    function put(k, v) { try { localStorage.setItem(P + k, v); } catch (_) {} }
+    Object.keys(C.fotos || {}).forEach(function (k) { if (ok(C.fotos[k])) put('photo_' + k, C.fotos[k].trim()); });
+    Object.keys(C.textos || {}).forEach(function (k) { var t = C.textos[k]; if (typeof t === 'string' && t.trim()) put('text_' + k, t.trim()); });
+    Object.keys(C.links || {}).forEach(function (k) { var u = (C.links[k] || '').trim(); if (/^https?:\/\//i.test(u)) put('link_' + k, u); });
+  })();
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         1. UTILITÁRIOS DE ARMAZENAMENTO SEGURO E TOAST
+         ======================================================================== */
+      const STORAGE_PREFIX = 'cts_9ano_v1_';
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
+
+      function safeSetItem(key, value) {
+        try {
+          localStorage.setItem(STORAGE_PREFIX + key, value);
+          return true;
+        } catch (err) {
+          showToast('Armazenamento local cheio. Algumas fotos podem não persistir.');
+          return false;
+        }
+      }
+
+      function safeGetItem(key) {
+        try {
+          return localStorage.getItem(STORAGE_PREFIX + key);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      /* ========================================================================
+         2. SISTEMA DE NAVEGAÇÃO DOS 28 SLIDES, TECLADO, SWIPE E FULLSCREEN
+         ======================================================================== */
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentIndex = 0;
+
+      const slideCounter = document.getElementById('slideCounter');
+      const slideCaptionBar = document.getElementById('slideCaptionBar');
+      const progressFill = document.getElementById('progressFill');
+      const progressTrack = document.getElementById('progressTrack');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const drawerList = document.getElementById('drawerList');
+      const sideDrawer = document.getElementById('sideDrawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const btnOpenDrawer = document.getElementById('btnOpenDrawer');
+      const btnCloseDrawer = document.getElementById('btnCloseDrawer');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      // Monta o índice lateral dinamicamente
+      slides.forEach((slide, idx) => {
+        const title = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'drawer-item';
+        item.setAttribute('data-target', idx);
+        item.innerHTML = `<span class="drawer-num">${pad2(idx + 1)}</span><span>${title}</span>`;
+        item.addEventListener('click', () => {
+          goToSlide(idx);
+          closeDrawer();
+        });
+        drawerList.appendChild(item);
+      });
+
+      function goToSlide(newIndex) {
+        if (newIndex < 0 || newIndex >= totalSlides || newIndex === currentIndex) return;
+
+        const goingForward = newIndex > currentIndex;
+        const oldSlide = slides[currentIndex];
+        const nextSlide = slides[newIndex];
+
+        slides.forEach((s) => s.classList.remove('prev-exit'));
+        if (goingForward) {
+          oldSlide.classList.add('prev-exit');
+        }
+
+        oldSlide.classList.remove('active');
+        nextSlide.classList.add('active');
+        nextSlide.scrollTop = 0;
+
+        currentIndex = newIndex;
+        updateUI();
+      }
+
+      function updateUI() {
+        const num = currentIndex + 1;
+        const title = slides[currentIndex].getAttribute('data-title') || '';
+        const pct = (num / totalSlides) * 100;
+
+        slideCounter.textContent = `SLIDE ${pad2(num)} / ${pad2(totalSlides)}`;
+        slideCaptionBar.textContent = `${pad2(num)} · ${title}`;
+        progressFill.style.width = `${pct}%`;
+        progressTrack.setAttribute('aria-valuenow', num);
+        progressTrack.setAttribute('aria-valuemax', totalSlides);
+
+        btnPrev.disabled = currentIndex === 0;
+        btnNext.disabled = currentIndex === totalSlides - 1;
+
+        const items = drawerList.querySelectorAll('.drawer-item');
+        items.forEach((el, i) => {
+          el.classList.toggle('active', i === currentIndex);
+        });
+      }
+
+      btnPrev.addEventListener('click', () => goToSlide(currentIndex - 1));
+      btnNext.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+      // Drawer
+      function openDrawer() {
+        sideDrawer.classList.add('open');
+        drawerBackdrop.classList.add('open');
+        btnOpenDrawer.setAttribute('aria-expanded', 'true');
+        const activeItem = drawerList.querySelector('.drawer-item.active');
+        if (activeItem) activeItem.scrollIntoView({ block: 'nearest' });
+      }
+
+      function closeDrawer() {
+        sideDrawer.classList.remove('open');
+        drawerBackdrop.classList.remove('open');
+        btnOpenDrawer.setAttribute('aria-expanded', 'false');
+      }
+
+      btnOpenDrawer.addEventListener('click', openDrawer);
+      btnCloseDrawer.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+
+      // Fullscreen
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {
+            showToast('Tela cheia bloqueada pelo navegador.');
+          });
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      btnFullscreen.addEventListener('click', toggleFullscreen);
+
+      // Teclado
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target.tagName || '').toLowerCase();
+        const isTyping = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
+
+        if (e.key === 'Escape') {
+          if (sideDrawer.classList.contains('open')) {
+            closeDrawer();
+          }
+          return;
+        }
+
+        if (isTyping) return;
+
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goToSlide(currentIndex + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goToSlide(currentIndex - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goToSlide(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goToSlide(totalSlides - 1);
+        } else if (e.key === 'f' || e.key === 'F') {
+          e.preventDefault();
+          toggleFullscreen();
+        }
+      });
+
+      // Gestos de Swipe Horizontal (Touch)
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let ignoreSwipe = false;
+
+      document.addEventListener('touchstart', (e) => {
+        const target = e.target;
+        ignoreSwipe = Boolean(
+          target.closest('input, textarea, [contenteditable="true"], .profile-tabs, .code-body, .side-drawer')
+        );
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        if (ignoreSwipe || sideDrawer.classList.contains('open')) return;
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        const dy = e.changedTouches[0].screenY - touchStartY;
+
+        if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) goToSlide(currentIndex + 1);
+          else goToSlide(currentIndex - 1);
+        }
+      }, { passive: true });
+
+      // Parallax sutil com o mouse (desativado em prefers-reduced-motion)
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion) {
+        document.addEventListener('mousemove', (e) => {
+          const activeSlide = slides[currentIndex];
+          const targets = activeSlide.querySelectorAll('[data-parallax]');
+          if (!targets.length) return;
+          const nx = (e.clientX / window.innerWidth - 0.5) * 12;
+          const ny = (e.clientY / window.innerHeight - 0.5) * 12;
+          targets.forEach((el) => {
+            el.style.transform = `translate3d(${nx}px, ${ny}px, 0)`;
+          });
+        }, { passive: true });
+      }
+
+      /* ========================================================================
+         3. SISTEMA DE UPLOAD, COMPRESSÃO (MÁX 900PX JPEG) E PERSISTÊNCIA DE FOTOS
+         ======================================================================== */
+      const globalImageInput = document.getElementById('globalImageInput');
+      let activePhotoKey = null;
+
+      const defaultQrSvg = `
+        <svg viewBox="0 0 100 100" style="width:100%;height:100%;stroke:none;fill:#38BDF8;" aria-label="QR Code ilustrativo">
+          <rect x="8" y="8" width="28" height="28" fill="none" stroke="#38BDF8" stroke-width="5"/>
+          <rect x="15" y="15" width="14" height="14"/>
+          <rect x="64" y="8" width="28" height="28" fill="none" stroke="#38BDF8" stroke-width="5"/>
+          <rect x="71" y="15" width="14" height="14"/>
+          <rect x="8" y="64" width="28" height="28" fill="none" stroke="#38BDF8" stroke-width="5"/>
+          <rect x="15" y="71" width="14" height="14"/>
+          <rect x="44" y="12" width="6" height="14"/><rect x="44" y="34" width="14" height="6"/>
+          <rect x="12" y="44" width="14" height="6"/><rect x="34" y="44" width="16" height="16"/>
+          <rect x="58" y="44" width="10" height="10"/><rect x="76" y="44" width="14" height="14"/>
+          <rect x="44" y="68" width="12" height="22"/><rect x="64" y="64" width="14" height="14"/>
+          <rect x="82" y="74" width="10" height="18"/>
+        </svg>
+      `;
+
+      function renderPhotoSlot(slot) {
+        const key = slot.getAttribute('data-photo-key');
+        const savedData = safeGetItem('photo_' + key);
+        const isQr = slot.getAttribute('data-qr-default') === 'true';
+
+        if (savedData) {
+          slot.classList.add('has-image');
+          slot.innerHTML = `
+            <img src="${savedData}" alt="${slot.getAttribute('aria-label') || 'Imagem carregada'}" />
+            <div class="photo-controls">
+              <button type="button" class="photo-mini-btn" data-action="change">Trocar</button>
+              <button type="button" class="photo-mini-btn" data-action="remove">Remover</button>
+            </div>
+          `;
+        } else {
+          slot.classList.remove('has-image');
+          if (isQr) {
+            slot.innerHTML = defaultQrSvg;
+          } else {
+            slot.innerHTML = `
+              <div class="photo-placeholder">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>Clique para adicionar foto</span>
+                <small>Salvo automaticamente no navegador</small>
+              </div>
+            `;
+          }
+        }
+      }
+
+      function bindPhotoSlots(root = document) {
+        const slots = root.querySelectorAll('.photo-slot');
+        slots.forEach((slot) => {
+          renderPhotoSlot(slot);
+          if (slot.dataset.bound === '1') return;
+          slot.dataset.bound = '1';
+
+          slot.addEventListener('click', (e) => {
+            const actionBtn = e.target.closest('[data-action]');
+            const key = slot.getAttribute('data-photo-key');
+
+            if (actionBtn && actionBtn.getAttribute('data-action') === 'remove') {
+              e.stopPropagation();
+              try { localStorage.removeItem(STORAGE_PREFIX + 'photo_' + key); } catch (_) {}
+              // Sincroniza slots com mesma chave (ex: foto do professor no slide 1 e 24)
+              document.querySelectorAll(`.photo-slot[data-photo-key="${key}"]`).forEach(renderPhotoSlot);
+              showToast('Foto removida.');
+              return;
+            }
+
+            activePhotoKey = key;
+            globalImageInput.value = '';
+            globalImageInput.click();
+          });
+
+          slot.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              slot.click();
+            }
+          });
+        });
+      }
+
+      globalImageInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !activePhotoKey) return;
+
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            const MAX_DIM = 900;
+            let width = img.width;
+            let height = img.height;
+
+            if (width > MAX_DIM || height > MAX_DIM) {
+              if (width > height) {
+                height = Math.round((height * MAX_DIM) / width);
+                width = MAX_DIM;
+              } else {
+                width = Math.round((width * MAX_DIM) / height);
+                height = MAX_DIM;
+              }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const compressedJpeg = canvas.toDataURL('image/jpeg', 0.82);
+            if (safeSetItem('photo_' + activePhotoKey, compressedJpeg)) {
+              document.querySelectorAll(`.photo-slot[data-photo-key="${activePhotoKey}"]`).forEach(renderPhotoSlot);
+              showToast('Imagem salva com sucesso.');
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      bindPhotoSlots();
+
+      /* ========================================================================
+         4. TEXTOS EDITÁVEIS PERSISTENTES (SLIDES 18-25 E SLIDE 28)
+         ======================================================================== */
+      document.querySelectorAll('[data-text-key]').forEach((el) => {
+        const key = el.getAttribute('data-text-key');
+        const savedText = safeGetItem('text_' + key);
+        if (savedText !== null) {
+          el.textContent = savedText;
+        }
+        el.addEventListener('input', () => {
+          safeSetItem('text_' + key, el.textContent);
+        });
+      });
+
+      document.getElementById('btnResetStorage').addEventListener('click', () => {
+        try {
+          Object.keys(localStorage).forEach((k) => {
+            if (k.startsWith(STORAGE_PREFIX)) localStorage.removeItem(k);
+          });
+          showToast('Dados restaurados. Recarregando...');
+          setTimeout(() => location.reload(), 650);
+        } catch (err) {
+          showToast('Não foi possível limpar o armazenamento.');
+        }
+      });
+
+      /* ========================================================================
+         5. SLIDE 10: PERFIS INTERATIVOS (6 NOMES COM FATOS HISTÓRICOS PRECISOS)
+         ======================================================================== */
+      const profilesData = {
+        gates: {
+          key: 'perfil_gates',
+          name: 'Bill Gates',
+          company: 'Microsoft',
+          role: 'Programador, Cofundador e Líder de Software',
+          started: 'Na adolescência, teve acesso a um terminal de computador na escola e passou horas estudando programação por curiosidade.',
+          created: 'Em 1975, ao lado de Paul Allen, desenvolveu o interpretador Altair BASIC e cofundou a Microsoft, ajudando a popularizar sistemas operacionais para computadores pessoais.',
+          coding: 'Escreveu código diretamente nos primeiros anos da empresa e revisava programas linha por linha antes de assumir funções executivas.',
+          turningPoint: 'Perceber que o software seria o componente mais valioso dos microcomputadores pessoais que começavam a surgir nos anos 1970.',
+          lesson: 'Aproveite os recursos disponíveis na sua escola hoje — a prática constante transforma curiosidade em domínio técnico.'
+        },
+        zuckerberg: {
+          key: 'perfil_zuckerberg',
+          name: 'Mark Zuckerberg',
+          company: 'Meta (Facebook)',
+          role: 'Programador, Fundador e Executivo de Produto',
+          started: 'Aprendeu lógica e programação ainda no ensino fundamental e médio, criando pequenos jogos e ferramentas de comunicação.',
+          created: 'Programou a primeira versão do Facebook na universidade para conectar estudantes, evoluindo a plataforma para uma rede global.',
+          coding: 'Construiu pessoalmente a base inicial do sistema em PHP e bancos de dados antes de formar equipes de engenharia.',
+          turningPoint: 'Quando o sistema criado para uma única universidade passou a ser adotado rapidamente por estudantes de outras instituições.',
+          lesson: 'Comece resolvendo um problema real da sua própria comunidade escolar.'
+        },
+        ellison: {
+          key: 'perfil_ellison',
+          name: 'Larry Ellison',
+          company: 'Oracle',
+          role: 'Programador de Sistemas, Cofundador e Executivo',
+          started: 'Estudou física e matemática e aprendeu programação de forma autodidata enquanto trabalhava em projetos de tecnologia na Califórnia.',
+          created: 'Trabalhou com sistemas de bancos de dados até cofundar a Oracle, tornando-se referência mundial em armazenamento corporativo de dados.',
+          coding: 'Atuou diretamente na arquitetura e programação de bancos de dados relacionais nos primeiros anos da empresa.',
+          turningPoint: 'Apostar no modelo de banco de dados relacional (SQL) quando o mercado ainda duvidava da sua velocidade.',
+          lesson: 'Dominar como os dados são organizados é uma das habilidades mais estratégicas da computação.'
+        },
+        huang: {
+          key: 'perfil_huang',
+          name: 'Jensen Huang',
+          company: 'NVIDIA',
+          role: 'Engenheiro Eletricista, Cofundador e CEO',
+          started: 'Formou-se em Engenharia Elétrica e trabalhou como projetista de chips antes de empreender.',
+          created: 'Cofundou a NVIDIA em 1993, liderando o desenvolvimento das GPUs que revolucionaram gráficos 3D e hoje impulsionam a Inteligência Artificial.',
+          coding: 'Sua formação combina arquitetura de hardware e software paralelo (CUDA), permitindo que programadores extraiam o máximo dos chips.',
+          turningPoint: 'Investir na computação paralela programável anos antes da explosão moderna da Inteligência Artificial.',
+          lesson: 'Unir conhecimento de software e arquitetura de hardware abre fronteiras que poucos enxergam.'
+        },
+        bezos: {
+          key: 'perfil_bezos',
+          name: 'Jeff Bezos',
+          company: 'Amazon',
+          role: 'Engenheiro, Fundador e Executivo',
+          started: 'Estudou Engenharia Elétrica e Ciência da Computação na universidade e trabalhou desenvolvendo sistemas financeiros.',
+          created: 'Fundou a Amazon inicialmente como uma livraria online, transformando-a em referência global de comércio eletrônico e computação em nuvem (AWS).',
+          coding: 'Possui formação sólida em ciência da computação e sempre tratou logística e atendimento como problemas de engenharia de sistemas.',
+          turningPoint: 'Perceber o crescimento acelerado da internet nos anos 1990 e estruturar uma plataforma escalável desde o primeiro dia.',
+          lesson: 'A mentalidade de sistemas permite reorganizar setores inteiros com eficiência e foco no usuário.'
+        },
+        musk: {
+          key: 'perfil_musk',
+          name: 'Elon Musk',
+          company: 'SpaceX / Tesla / xAI',
+          role: 'Engenheiro-Chefe, Empreendedor e Executivo',
+          started: 'Aprendeu a programar ainda criança em um computador doméstico e vendeu o código de um pequeno jogo espacial aos 12 anos.',
+          created: 'Participou da criação de sistemas web (Zip2 e PayPal) antes de liderar projetos complexos de engenharia aeroespacial, veículos elétricos e IA.',
+          coding: 'Usou a programação como porta de entrada para resolver problemas de lógica e física aplicada em diferentes indústrias.',
+          turningPoint: 'Aplicar princípios fundamentais de engenharia e software iterativo para reduzir custos em setores tradicionais.',
+          lesson: 'Aprender a programar na juventude desenvolve raciocínio analítico útil em qualquer área da ciência.'
+        }
+      };
+
+      const profileContentEl = document.getElementById('profileContent');
+      const profileTabBtns = document.querySelectorAll('.profile-tab');
+
+      function renderProfile(id) {
+        const p = profilesData[id];
+        if (!p) return;
+
+        profileContentEl.innerHTML = `
+          <div class="profile-photo-box">
+            <div class="photo-slot" data-photo-key="${p.key}" role="button" tabindex="0" aria-label="Foto de ${p.name}. Clique para adicionar ou alterar."></div>
+          </div>
+          <div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;">
+              <h3 style="font-family:var(--font-display);font-size:1.55rem;font-weight:700;">${p.name}</h3>
+              <span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--accent);">${p.company}</span>
+            </div>
+            <p style="font-size:0.88rem;color:var(--text-primary);margin-top:2px;"><strong>Papel:</strong> ${p.role}</p>
+
+            <div class="profile-details-grid">
+              <div class="detail-box"><h4>Como começou</h4><p>${p.started}</p></div>
+              <div class="detail-box"><h4>O que criou</h4><p>${p.created}</p></div>
+              <div class="detail-box"><h4>Relação com programação</h4><p>${p.coding}</p></div>
+              <div class="detail-box"><h4>Momento de virada</h4><p>${p.turningPoint}</p></div>
+            </div>
+
+            <div class="lesson-banner">
+              <strong>Lição para o 9º ano:</strong> ${p.lesson}
+            </div>
+          </div>
+        `;
+
+        bindPhotoSlots(profileContentEl);
+      }
+
+      profileTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          profileTabBtns.forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          renderProfile(btn.getAttribute('data-profile'));
+        });
+      });
+
+      renderProfile('gates');
+
+      /* ========================================================================
+         6. SLIDE 13: EXPERIMENTE 01 — CALCULADORA DE IMC INTERATIVA
+         ======================================================================== */
+      const imcPesoInput = document.getElementById('imcPeso');
+      const imcAlturaInput = document.getElementById('imcAltura');
+      const imcErrorEl = document.getElementById('imcError');
+      const imcResultBox = document.getElementById('imcResultBox');
+      const imcCodeView = document.getElementById('imcCodeView');
+
+      function parsePtNumber(str) {
+        if (!str) return NaN;
+        const cleaned = String(str).trim().replace(',', '.');
+        return Number(cleaned);
+      }
+
+      function updateIMC() {
+        const peso = parsePtNumber(imcPesoInput.value);
+        let altura = parsePtNumber(imcAlturaInput.value);
+
+        // Conversão automática se digitado em centímetros (ex: 175 -> 1.75)
+        let convertedNote = '';
+        if (!isNaN(altura) && altura > 3) {
+          altura = altura / 100;
+          convertedNote = ` (convertido de ${imcAlturaInput.value.trim()} cm para ${altura.toFixed(2).replace('.', ',')} m)`;
+        }
+
+        const pesoValido = !isNaN(peso) && peso >= 10 && peso <= 400;
+        const alturaValida = !isNaN(altura) && altura >= 0.5 && altura <= 2.5;
+
+        const pyPeso = isNaN(peso) ? '0.0' : peso.toFixed(1);
+        const pyAltura = isNaN(altura) ? '0.0' : altura.toFixed(2);
+
+        imcCodeView.innerHTML = `<span class="com"># Cálculo automático do IMC (OMS)</span>
+peso = <span class="num">${pyPeso}</span>
+altura = <span class="num">${pyAltura}</span>
+
+imc = peso / (altura ** <span class="num">2</span>)
+
+<span class="kw">if</span> imc < <span class="num">18.5</span>:
+    faixa = <span class="str">"Abaixo do peso"</span>
+<span class="kw">elif</span> imc < <span class="num">25.0</span>:
+    faixa = <span class="str">"Peso normal"</span>
+<span class="kw">elif</span> imc < <span class="num">30.0</span>:
+    faixa = <span class="str">"Sobrepeso"</span>
+<span class="kw">elif</span> imc < <span class="num">35.0</span>:
+    faixa = <span class="str">"Obesidade grau I"</span>
+<span class="kw">elif</span> imc < <span class="num">40.0</span>:
+    faixa = <span class="str">"Obesidade grau II"</span>
+<span class="kw">else</span>:
+    faixa = <span class="str">"Obesidade grau III"</span>
+
+<span class="fn">print</span>(<span class="str">f"IMC: {imc:.1f} - {faixa}"</span>)`;
+
+        if (!pesoValido || !alturaValida) {
+          let msgs = [];
+          if (!pesoValido) msgs.push('Informe um peso válido entre 10 kg e 400 kg.');
+          if (!alturaValida) msgs.push('Informe uma altura válida entre 0,50 m e 2,50 m (ou 50 a 250 cm).');
+          imcErrorEl.textContent = msgs.join(' ');
+          imcResultBox.innerHTML = '<span style="color:var(--text-muted);">Aguardando valores válidos para calcular...</span>';
+          return;
+        }
+
+        imcErrorEl.textContent = '';
+        const imc = peso / (altura * altura);
+        let faixa = '';
+        let cor = 'var(--accent)';
+
+        if (imc < 18.5) { faixa = 'Abaixo do peso'; cor = 'var(--warning)'; }
+        else if (imc < 25.0) { faixa = 'Peso normal'; cor = 'var(--success)'; }
+        else if (imc < 30.0) { faixa = 'Sobrepeso'; cor = 'var(--warning)'; }
+        else if (imc < 35.0) { faixa = 'Obesidade grau I'; cor = 'var(--danger)'; }
+        else if (imc < 40.0) { faixa = 'Obesidade grau II'; cor = 'var(--danger)'; }
+        else { faixa = 'Obesidade grau III'; cor = 'var(--danger)'; }
+
+        const contaStr = `${peso.toFixed(1).replace('.', ',')} ÷ (${altura.toFixed(2).replace('.', ',')} × ${altura.toFixed(2).replace('.', ',')}) = <strong>${imc.toFixed(1).replace('.', ',')}</strong>`;
+
+        imcResultBox.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span style="font-size:0.82rem;color:var(--text-secondary);">Classificação OMS:</span>
+            <strong style="color:${cor};font-family:var(--font-display);font-size:1.05rem;">${faixa}</strong>
+          </div>
+          <div style="font-size:0.84rem;color:var(--text-secondary);">
+            Conta: ${contaStr}${convertedNote}
+          </div>
+        `;
+      }
+
+      imcPesoInput.addEventListener('input', updateIMC);
+      imcAlturaInput.addEventListener('input', updateIMC);
+      updateIMC();
+
+      /* ========================================================================
+         7. SLIDE 14: EXPERIMENTE 02 — JOGO DE ADIVINHAÇÃO (1 A 100)
+         ======================================================================== */
+      let secretNumber = Math.floor(Math.random() * 100) + 1;
+      let attempts = 0;
+      let guessList = [];
+      let gameWon = false;
+
+      const guessInput = document.getElementById('guessInput');
+      const btnGuess = document.getElementById('btnGuess');
+      const btnNewGame = document.getElementById('btnNewGame');
+      const guessFeedback = document.getElementById('guessFeedback');
+      const guessCount = document.getElementById('guessCount');
+      const guessHistory = document.getElementById('guessHistory');
+      const guessCodeView = document.getElementById('guessCodeView');
+
+      function renderGuessCode(activeBranch) {
+        const lineMaior = activeBranch === 'maior' ? 'code-line-active' : '';
+        const lineMenor = activeBranch === 'menor' ? 'code-line-active' : '';
+        const lineIgual = activeBranch === 'igual' ? 'code-line-active' : '';
+
+        guessCodeView.innerHTML = `<span class="kw">import</span> random
+secreto = random.randint(<span class="num">1</span>, <span class="num">100</span>)
+tentativas = <span class="num">${attempts}</span>
+
+<span class="kw">while</span> <span class="kw">True</span>:
+    palpite = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Seu palpite: "</span>))
+    tentativas += <span class="num">1</span>
+
+<span class="${lineMaior}">    <span class="kw">if</span> palpite < secreto:
+        <span class="fn">print</span>(<span class="str">"O número secreto é MAIOR"</span>)</span>
+<span class="${lineMenor}">    <span class="kw">elif</span> palpite > secreto:
+        <span class="fn">print</span>(<span class="str">"O número secreto é MENOR"</span>)</span>
+<span class="${lineIgual}">    <span class="kw">else</span>:
+        <span class="fn">print</span>(<span class="str">f"Acertou em {tentativas} tentativas!"</span>)
+        <span class="kw">break</span></span>`;
+      }
+
+      function handleGuess() {
+        if (gameWon) {
+          showToast('Você já acertou! Clique em Novo Jogo para jogar novamente.');
+          return;
+        }
+        const val = parseInt(guessInput.value, 10);
+        if (isNaN(val) || val < 1 || val > 100) {
+          guessFeedback.innerHTML = '<span style="color:var(--danger);">Digite um número inteiro válido entre 1 e 100.</span>';
+          return;
+        }
+
+        attempts++;
+        guessList.push(val);
+        guessCount.textContent = attempts;
+        guessHistory.textContent = `Palpites: ${guessList.join(', ')}`;
+
+        if (val < secretNumber) {
+          guessFeedback.innerHTML = `Você digitou <strong>${val}</strong>. O número secreto é <strong style="color:var(--accent);">MAIOR</strong>.`;
+          renderGuessCode('maior');
+        } else if (val > secretNumber) {
+          guessFeedback.innerHTML = `Você digitou <strong>${val}</strong>. O número secreto é <strong style="color:var(--warning);">MENOR</strong>.`;
+          renderGuessCode('menor');
+        } else {
+          gameWon = true;
+          guessFeedback.innerHTML = `<strong style="color:var(--success);">Parabéns! Você acertou o número ${secretNumber} em ${attempts} tentativa(s)!</strong>`;
+          renderGuessCode('igual');
+        }
+
+        guessInput.value = '';
+        guessInput.focus();
+      }
+
+      function resetGuessGame() {
+        secretNumber = Math.floor(Math.random() * 100) + 1;
+        attempts = 0;
+        guessList = [];
+        gameWon = false;
+        guessCount.textContent = '0';
+        guessHistory.textContent = 'Palpites: —';
+        guessFeedback.innerHTML = 'Novo número sorteado! Digite um palpite entre 1 e 100.';
+        renderGuessCode(null);
+      }
+
+      btnGuess.addEventListener('click', handleGuess);
+      guessInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') handleGuess();
+      });
+      btnNewGame.addEventListener('click', resetGuessGame);
+      renderGuessCode(null);
+
+      /* ========================================================================
+         8. SLIDE 15: EXPERIMENTE 03 — ALTERE O CÓDIGO
+         ======================================================================== */
+      const quickNameInput = document.getElementById('quickNameInput');
+      const quickCodePreview = document.getElementById('quickCodePreview');
+      const btnRunQuick = document.getElementById('btnRunQuick');
+      const quickTerminal = document.getElementById('quickTerminal');
+
+      function updateQuickCode() {
+        const rawName = quickNameInput.value.replace(/"/g, '');
+        quickCodePreview.innerHTML = `nome = <span class="str">"${rawName}"</span>\n<span class="fn">print</span>(<span class="str">"Olá,"</span>, nome + <span class="str">"!"</span>)`;
+      }
+
+      quickNameInput.addEventListener('input', updateQuickCode);
+      btnRunQuick.addEventListener('click', () => {
+        const nameVal = quickNameInput.value.trim() || 'Estudante';
+        quickTerminal.textContent = `>>> Executando saudacao.py...\nOlá, ${nameVal}!`;
+      });
+      updateQuickCode();
+
+      /* ========================================================================
+         9. SLIDE 16: EXPERIMENTE 04 — EDITOR DE CÓDIGO COM SYNTAX HIGHLIGHTING
+         ======================================================================== */
+      const codePresets = [
+`# Exemplo 1: Exibindo mensagens na tela
+print("Bem-vindo ao Curso Técnico em Sistemas!")
+print("Aprender programação começa com o primeiro passo.")`,
+
+`# Exemplo 2: Trabalhando com variáveis
+aluno = "Lucas"
+curso = "Técnico em Sistemas"
+ano = 9
+
+print("Estudante:", aluno)
+print("Turma atual:", ano, "º ano")
+print("Próximo passo:", curso)`,
+
+`# Exemplo 3: Estrutura condicional (if / else)
+idade = 16
+
+print("Idade informada:", idade)
+if idade >= 16:
+    print("Situação: Já pode tirar o título e votar!")
+else:
+    print("Situação: Ainda não atingiu a idade mínima para votar.")`
+      ];
+
+      let currentPresetIdx = 0;
+      const editorTextarea = document.getElementById('editorTextarea');
+      const editorHighlight = document.getElementById('editorHighlight');
+      const editorLineNumbers = document.getElementById('editorLineNumbers');
+      const editorOutput = document.getElementById('editorOutput');
+      const presetBtns = document.querySelectorAll('.preset-btn[data-preset]');
+
+      function escapeHtml(text) {
+        return text
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function highlightPython(code) {
+        return code.split('\n').map((line) => {
+          const commentIdx = line.indexOf('#');
+          let codePart = line;
+          let commentPart = '';
+          if (commentIdx !== -1) {
+            codePart = line.slice(0, commentIdx);
+            commentPart = `<span class="com">${escapeHtml(line.slice(commentIdx))}</span>`;
+          }
+
+          let escaped = escapeHtml(codePart);
+          escaped = escaped.replace(/(&quot;.*?&quot;|'.*?')/g, '<span class="str">$1</span>');
+          escaped = escaped.replace(/\b(if|elif|else|True|False|and|or|not)\b/g, '<span class="kw">$1</span>');
+          escaped = escaped.replace(/\b(print)\b/g, '<span class="fn">$1</span>');
+          escaped = escaped.replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="num">$1</span>');
+          return escaped + commentPart;
+        }).join('\n');
+      }
+
+      function syncEditor() {
+        const val = editorTextarea.value;
+        editorHighlight.innerHTML = highlightPython(val) + '\n';
+        const linesCount = val.split('\n').length;
+        let nums = '';
+        for (let i = 1; i <= linesCount; i++) nums += i + '\n';
+        editorLineNumbers.textContent = nums;
+      }
+
+      editorTextarea.addEventListener('input', syncEditor);
+      editorTextarea.addEventListener('scroll', () => {
+        editorHighlight.scrollTop = editorTextarea.scrollTop;
+        editorHighlight.scrollLeft = editorTextarea.scrollLeft;
+        editorLineNumbers.scrollTop = editorTextarea.scrollTop;
+      });
+
+      // Interpretador Python educacional seguro (print, variáveis e if/elif/else)
+      function runSimulatedPython(source) {
+        const lines = source.split('\n');
+        const env = {};
+        const outputs = [];
+
+        function evalExpr(expr) {
+          const trimmed = expr.trim();
+          if ((trimmed.startsWith('"') && trimmed.endsWith('"')) || (trimmed.startsWith("'") && trimmed.endsWith("'"))) {
+            return trimmed.slice(1, -1);
+          }
+          if (/^-?\d+(\.\d+)?$/.test(trimmed)) {
+            return Number(trimmed);
+          }
+          if (trimmed === 'True') return true;
+          if (trimmed === 'False') return false;
+          if (Object.prototype.hasOwnProperty.call(env, trimmed)) {
+            return env[trimmed];
+          }
+          // Concatenação ou soma simples com +
+          if (trimmed.includes('+')) {
+            const parts = trimmed.split('+').map(evalExpr);
+            if (parts.some((p) => typeof p === 'string')) {
+              return parts.join('');
+            }
+            return parts.reduce((a, b) => Number(a) + Number(b), 0);
+          }
+          throw new Error(`Expressão não reconhecida na simulação: "${trimmed}"`);
+        }
+
+        function evalCondition(condStr) {
+          const match = condStr.match(/^(.+?)\s*(==|!=|>=|<=|>|<)\s*(.+)$/);
+          if (!match) {
+            return Boolean(evalExpr(condStr));
+          }
+          const left = evalExpr(match[1]);
+          const op = match[2];
+          const right = evalExpr(match[3]);
+          switch (op) {
+            case '==': return left == right;
+            case '!=': return left != right;
+            case '>=': return left >= right;
+            case '<=': return left <= right;
+            case '>': return left > right;
+            case '<': return left < right;
+            default: return false;
+          }
+        }
+
+        function splitPrintArgs(argStr) {
+          const args = [];
+          let current = '';
+          let inQuote = null;
+          for (let i = 0; i < argStr.length; i++) {
+            const ch = argStr[i];
+            if ((ch === '"' || ch === "'") && argStr[i - 1] !== '\\') {
+              inQuote = inQuote === ch ? null : (inQuote || ch);
+              current += ch;
+            } else if (ch === ',' && !inQuote) {
+              args.push(current.trim());
+              current = '';
+            } else {
+              current += ch;
+            }
+          }
+          if (current.trim() !== '') args.push(current.trim());
+          return args;
+        }
+
+        let i = 0;
+        while (i < lines.length) {
+          const rawLine = lines[i];
+          const cleanLine = rawLine.replace(/#.*$/, '').trimEnd();
+          if (!cleanLine.trim()) {
+            i++;
+            continue;
+          }
+
+          const indent = cleanLine.match(/^\s*/)[0].length;
+          const stmt = cleanLine.trim();
+
+          if (indent > 0) {
+            throw new Error(`Linha ${i + 1}: indentação inesperada fora de bloco if/else.`);
+          }
+
+          // Bloco if / elif / else
+          if (stmt.startsWith('if ') && stmt.endsWith(':')) {
+            const branches = [];
+            let curCond = stmt.slice(3, -1).trim();
+            i++;
+            let curBody = [];
+
+            while (i < lines.length) {
+              const l = lines[i].replace(/#.*$/, '').trimEnd();
+              if (!l.trim()) { i++; continue; }
+              const ind = l.match(/^\s*/)[0].length;
+              const s = l.trim();
+
+              if (ind > 0) {
+                curBody.push(s);
+                i++;
+              } else if (s.startsWith('elif ') && s.endsWith(':')) {
+                branches.push({ cond: curCond, body: curBody });
+                curCond = s.slice(5, -1).trim();
+                curBody = [];
+                i++;
+              } else if (s === 'else:') {
+                branches.push({ cond: curCond, body: curBody });
+                curCond = null;
+                curBody = [];
+                i++;
+              } else {
+                break;
+              }
+            }
+            branches.push({ cond: curCond, body: curBody });
+
+            for (const br of branches) {
+              if (br.cond === null || evalCondition(br.cond)) {
+                for (const bStmt of br.body) {
+                  executeSingleStatement(bStmt, i);
+                }
+                break;
+              }
+            }
+            continue;
+          }
+
+          executeSingleStatement(stmt, i + 1);
+          i++;
+        }
+
+        function executeSingleStatement(stmt, lineNum) {
+          if (stmt.startsWith('print(') && stmt.endsWith(')')) {
+            const inner = stmt.slice(6, -1);
+            const args = splitPrintArgs(inner).map(evalExpr);
+            outputs.push(args.join(' '));
+            return;
+          }
+          const assignMatch = stmt.match(/^([a-zA-Z_]\w*)\s*=\s*(.+)$/);
+          if (assignMatch) {
+            env[assignMatch[1]] = evalExpr(assignMatch[2]);
+            return;
+          }
+          throw new Error(`Linha ${lineNum}: comando "${stmt}" não suportado neste simulador (use variáveis, print e if/else).`);
+        }
+
+        return outputs.length ? outputs.join('\n') : '(Programa executado sem saída no console)';
+      }
+
+      function loadPreset(idx) {
+        currentPresetIdx = idx;
+        editorTextarea.value = codePresets[idx];
+        presetBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.preset) === idx));
+        syncEditor();
+        editorOutput.style.color = 'var(--text-secondary)';
+        editorOutput.textContent = 'Exemplo carregado. Clique em EXECUTAR para ver o resultado.';
+      }
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => loadPreset(Number(btn.dataset.preset)));
+      });
+
+      document.getElementById('btnResetEditor').addEventListener('click', () => loadPreset(currentPresetIdx));
+
+      document.getElementById('btnRunEditor').addEventListener('click', () => {
+        try {
+          const result = runSimulatedPython(editorTextarea.value);
+          editorOutput.style.color = 'var(--success)';
+          editorOutput.textContent = result;
+        } catch (err) {
+          editorOutput.style.color = 'var(--danger)';
+          editorOutput.textContent = 'Erro de execução: ' + err.message;
+        }
+      });
+
+      loadPreset(0);
+      updateUI();
+    })();
+  </script>
+<script>
+(function(){
+  'use strict';
+  var P='cts_9ano_v1_';
+  function get(k){try{return localStorage.getItem(P+k)}catch(_){return null}}
+  function set(k,v){try{localStorage.setItem(P+k,v)}catch(_){}}
+  function del(k){try{localStorage.removeItem(P+k)}catch(_){}}
+  function norm(s){s=(s||'').trim();if(!s)return '';if(!/^[a-z][a-z0-9+.-]*:/i.test(s))s='https://'+s;
+    try{var u=new URL(s);return /^https?:$/.test(u.protocol)?u.href:null}catch(_){return null}}
+  function paint(k){document.querySelectorAll('.proj-link[data-link-key="'+k+'"]').forEach(function(a){
+    var u=get('link_'+k),l=a.querySelector('.proj-link-label');
+    if(u){a.href=u;a.classList.remove('empty');l.textContent='Abrir projeto'}
+    else{a.removeAttribute('href');a.classList.add('empty');l.textContent='Adicionar link do projeto'}})}
+  function ask(k){var v=prompt('Cole o link do projeto (https://...). Deixe vazio para remover.',get('link_'+k)||'');
+    if(v===null)return;var n=norm(v);if(n===null){alert('Link inválido. Use um endereço http ou https.');return}
+    if(n==='')del('link_'+k);else set('link_'+k,n);paint(k)}
+  document.querySelectorAll('.proj-link').forEach(function(a){var k=a.dataset.linkKey;paint(k);
+    a.addEventListener('click',function(e){if(a.classList.contains('empty')){e.preventDefault();ask(k)}});
+    a.addEventListener('keydown',function(e){if(a.classList.contains('empty')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();ask(k)}})});
+  document.querySelectorAll('.proj-link-edit').forEach(function(b){b.addEventListener('click',function(){ask(b.dataset.linkKey)})});
+  var rb=document.getElementById('btnResetStorage');
+  if(rb)rb.addEventListener('click',function(){setTimeout(function(){document.querySelectorAll('.proj-link').forEach(function(a){paint(a.dataset.linkKey)})},80)});
+
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(hover: hover)').matches){
+    var S='.surface-hover,.bento-card,.proj-field-card,.detail-box';
+    document.addEventListener('pointermove',function(e){var t=e.target.closest&&e.target.closest(S);if(!t)return;
+      var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      t.style.transition='transform .12s ease-out, border-color .25s, background .25s';
+      t.style.transform='perspective(900px) rotateX('+(-y*7)+'deg) rotateY('+(x*7)+'deg) translateY(-4px)'},{passive:true});
+    document.addEventListener('pointerout',function(e){var t=e.target.closest&&e.target.closest(S);
+      if(t&&!t.contains(e.relatedTarget)){t.style.transform='';t.style.transition=''}});
+  }
+})();
+</script>
+</body>
+</html>
